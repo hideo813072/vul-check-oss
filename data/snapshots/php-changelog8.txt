@@ -3,7 +3,7 @@ Documentation
 Get Involved
 Help
 Search docs
-PHP 8.6.0 Released!
+Laracon EU 2027
 Getting Started
 Introduction
 A simple tutorial
