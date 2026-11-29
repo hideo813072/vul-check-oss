@@ -3,7 +3,7 @@ Documentation
 Get Involved
 Help
 Search docs
-phpday 2027 - Call for Papers
+PHP 8.6.0 Released!
 Getting Started
 Introduction
 A simple tutorial
