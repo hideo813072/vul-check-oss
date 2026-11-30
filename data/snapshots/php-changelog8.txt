@@ -3,7 +3,7 @@ Documentation
 Get Involved
 Help
 Search docs
-phpday 2027 - Call for Papers
+Laracon EU 2027
 Getting Started
 Introduction
 A simple tutorial
