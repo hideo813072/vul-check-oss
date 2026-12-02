@@ -100,29 +100,29 @@ Release
 End-of-Life
 Checksums
 4.1
-[openssl-4.1.0.tar.gz] openssl-4.1.0.tar.gz
-53.2MiB
-23 Oct 2026
+[openssl-4.1.1.tar.gz] openssl-4.1.1.tar.gz
+53.3MiB
+01 Dec 2026
 23 Nov 2027
-( [openssl-4.1.0.tar.gz.asc] PGP)
-( [openssl-4.1.0.tar.gz.sha1] SHA1)
-( [openssl-4.1.0.tar.gz.sha256] SHA256)
+( [openssl-4.1.1.tar.gz.asc] PGP)
+( [openssl-4.1.1.tar.gz.sha1] SHA1)
+( [openssl-4.1.1.tar.gz.sha256] SHA256)
 4.0
-[openssl-4.0.3.tar.gz] openssl-4.0.3.tar.gz
+[openssl-4.0.4.tar.gz] openssl-4.0.4.tar.gz
 52.7MiB
-29 Sep 2026
+01 Dec 2026
 14 May 2027
-( [openssl-4.0.3.tar.gz.asc] PGP)
-( [openssl-4.0.3.tar.gz.sha1] SHA1)
-( [openssl-4.0.3.tar.gz.sha256] SHA256)
+( [openssl-4.0.4.tar.gz.asc] PGP)
+( [openssl-4.0.4.tar.gz.sha1] SHA1)
+( [openssl-4.0.4.tar.gz.sha256] SHA256)
 3.5 [LTS]
-[openssl-3.5.9.tar.gz] openssl-3.5.9.tar.gz
-50.8MiB
-29 Sep 2026
+[openssl-3.5.10.tar.gz] openssl-3.5.10.tar.gz
+50.9MiB
+01 Dec 2026
 08 Apr 2030
-( [openssl-3.5.9.tar.gz.asc] PGP)
-( [openssl-3.5.9.tar.gz.sha1] SHA1)
-( [openssl-3.5.9.tar.gz.sha256] SHA256)
+( [openssl-3.5.10.tar.gz.asc] PGP)
+( [openssl-3.5.10.tar.gz.sha1] SHA1)
+( [openssl-3.5.10.tar.gz.sha256] SHA256)
 Note: All versions not listed above are out of support and should
 not be used in production. For the full support lifecycle: per-release
 end-of-life dates, the LTS schedule, and what’s coming next; see the
@@ -136,6 +136,10 @@ Version
 Certificate
 Security Policy
 FIPS Version
+3.5.9
+certificate
+security policy
+FIPS 140-3
 3.1.2
 certificate
 security policy
