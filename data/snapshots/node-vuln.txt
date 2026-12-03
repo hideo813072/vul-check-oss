@@ -7,6 +7,11 @@ The latest Node.js news, migration guides and events summaries
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
 CategoriesVulnerabilities
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
+Wednesday, December 9, 2026 Security Releases
+VulnerabilitiesWednesday, December 9, 2026 Security Releases
+TNJP
+The Node.js Project
+Dec 02, 2026
 Wednesday, November 11, 2026 Security Releases
 VulnerabilitiesWednesday, November 11, 2026 Security Releases
 TNJP
@@ -32,11 +37,6 @@ VulnerabilitiesDeveloping a minimally HashDoS resistant, yet quickly reversible 
 JC
 Joyee Cheung
 Mar 24, 2026
-Tuesday, March 24, 2026 Security Releases
-VulnerabilitiesTuesday, March 24, 2026 Security Releases
-TNJP
-The Node.js Project
-Mar 24, 2026
 Previous
 1
 2
@@ -44,7 +44,7 @@ Previous
 4
 5
 ...
-13
+14
 Next
 v26.14.0Latest LTSv27.0.0-alpha.0.2.0Latest Alpha
 OpenJS FoundationAI Coding Assistants PolicyBylawsCode of ConductCookie PolicyPrivacy PolicySecurity PolicyTerms of UseTrademark ListTrademark Policy
