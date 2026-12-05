@@ -3,7 +3,6 @@ Documentation
 Get Involved
 Help
 Search docs
-phpday 2027 - Call for Papers
 Getting Started
 Introduction
 A simple tutorial
@@ -398,3 +397,4 @@ Fixed bug GH-24990 (Statement unusable after a failed execute()).
 PGSQL:
 Fixed the pg_insert(), pg_update() and pg_delete() flag error messages, which did not name the set of flags actually accepted.
 Fixed the class name casing of pg_close_stmt()'s connection parameter.
+Enabled 64 bits support for pg_lo_truncate()/pg_lo_tell() if the server supports it.
