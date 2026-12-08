@@ -62,7 +62,7 @@ minimum Java version required and lots more useful information may be found
 on the 'which version?' page.
 Quick Navigation
 KEYS |
-9.0.124 |
+9.0.125 |
 Browse |
 Archives
 Release Integrity
@@ -83,52 +83,52 @@ mirrors (at the end of the mirrors list) that should be
 available.
 Other mirrors:
 https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)
-9.0.124
+9.0.125
 Please see the
 README
 file for packaging information. It explains what every distribution contains.
 Binary Distributions
 Core:
-[apache-tomcat-9.0.124.zip] zip
-( [apache-tomcat-9.0.124.zip.asc] pgp,
-[apache-tomcat-9.0.124.zip.sha512] sha512)
-[apache-tomcat-9.0.124.tar.gz] tar.gz
-( [apache-tomcat-9.0.124.tar.gz.asc] pgp,
-[apache-tomcat-9.0.124.tar.gz.sha512] sha512)
-[apache-tomcat-9.0.124-windows-x86.zip] 32-bit Windows zip
-( [apache-tomcat-9.0.124-windows-x86.zip.asc] pgp,
-[apache-tomcat-9.0.124-windows-x86.zip.sha512] sha512)
-[apache-tomcat-9.0.124-windows-x64.zip] 64-bit Windows zip
-( [apache-tomcat-9.0.124-windows-x64.zip.asc] pgp,
-[apache-tomcat-9.0.124-windows-x64.zip.sha512] sha512)
+[apache-tomcat-9.0.125.zip] zip
+( [apache-tomcat-9.0.125.zip.asc] pgp,
+[apache-tomcat-9.0.125.zip.sha512] sha512)
+[apache-tomcat-9.0.125.tar.gz] tar.gz
+( [apache-tomcat-9.0.125.tar.gz.asc] pgp,
+[apache-tomcat-9.0.125.tar.gz.sha512] sha512)
+[apache-tomcat-9.0.125-windows-x86.zip] 32-bit Windows zip
+( [apache-tomcat-9.0.125-windows-x86.zip.asc] pgp,
+[apache-tomcat-9.0.125-windows-x86.zip.sha512] sha512)
+[apache-tomcat-9.0.125-windows-x64.zip] 64-bit Windows zip
+( [apache-tomcat-9.0.125-windows-x64.zip.asc] pgp,
+[apache-tomcat-9.0.125-windows-x64.zip.sha512] sha512)
 32-bit/64-bit Windows Service Installer
-( [apache-tomcat-9.0.124.exe.asc] pgp,
-[apache-tomcat-9.0.124.exe.sha512] sha512)
+( [apache-tomcat-9.0.125.exe.asc] pgp,
+[apache-tomcat-9.0.125.exe.sha512] sha512)
 Full documentation:
-[apache-tomcat-9.0.124-fulldocs.tar.gz] tar.gz
-( [apache-tomcat-9.0.124-fulldocs.tar.gz.asc] pgp,
-[apache-tomcat-9.0.124-fulldocs.tar.gz.sha512] sha512)
+[apache-tomcat-9.0.125-fulldocs.tar.gz] tar.gz
+( [apache-tomcat-9.0.125-fulldocs.tar.gz.asc] pgp,
+[apache-tomcat-9.0.125-fulldocs.tar.gz.sha512] sha512)
 Deployer:
-[apache-tomcat-9.0.124-deployer.zip] zip
-( [apache-tomcat-9.0.124-deployer.zip.asc] pgp,
-[apache-tomcat-9.0.124-deployer.zip.sha512] sha512)
-[apache-tomcat-9.0.124-deployer.tar.gz] tar.gz
-( [apache-tomcat-9.0.124-deployer.tar.gz.asc] pgp,
-[apache-tomcat-9.0.124-deployer.tar.gz.sha512] sha512)
+[apache-tomcat-9.0.125-deployer.zip] zip
+( [apache-tomcat-9.0.125-deployer.zip.asc] pgp,
+[apache-tomcat-9.0.125-deployer.zip.sha512] sha512)
+[apache-tomcat-9.0.125-deployer.tar.gz] tar.gz
+( [apache-tomcat-9.0.125-deployer.tar.gz.asc] pgp,
+[apache-tomcat-9.0.125-deployer.tar.gz.sha512] sha512)
 Embedded:
-[apache-tomcat-9.0.124-embed.tar.gz] tar.gz
-( [apache-tomcat-9.0.124-embed.tar.gz.asc] pgp,
-[apache-tomcat-9.0.124-embed.tar.gz.sha512] sha512)
-[apache-tomcat-9.0.124-embed.zip] zip
-( [apache-tomcat-9.0.124-embed.zip.asc] pgp,
-[apache-tomcat-9.0.124-embed.zip.sha512] sha512)
+[apache-tomcat-9.0.125-embed.tar.gz] tar.gz
+( [apache-tomcat-9.0.125-embed.tar.gz.asc] pgp,
+[apache-tomcat-9.0.125-embed.tar.gz.sha512] sha512)
+[apache-tomcat-9.0.125-embed.zip] zip
+( [apache-tomcat-9.0.125-embed.zip.asc] pgp,
+[apache-tomcat-9.0.125-embed.zip.sha512] sha512)
 Source Code Distributions
-[apache-tomcat-9.0.124-src.tar.gz] tar.gz
-( [apache-tomcat-9.0.124-src.tar.gz.asc] pgp,
-[apache-tomcat-9.0.124-src.tar.gz.sha512] sha512)
-[apache-tomcat-9.0.124-src.zip] zip
-( [apache-tomcat-9.0.124-src.zip.asc] pgp,
-[apache-tomcat-9.0.124-src.zip.sha512] sha512)
+[apache-tomcat-9.0.125-src.tar.gz] tar.gz
+( [apache-tomcat-9.0.125-src.tar.gz.asc] pgp,
+[apache-tomcat-9.0.125-src.tar.gz.sha512] sha512)
+[apache-tomcat-9.0.125-src.zip] zip
+( [apache-tomcat-9.0.125-src.zip.asc] pgp,
+[apache-tomcat-9.0.125-src.zip.sha512] sha512)
 Apache Tomcat, Tomcat, Apache, the Apache Tomcat logo and the Apache logo
 are either registered trademarks or trademarks of the Apache Software
 Foundation.

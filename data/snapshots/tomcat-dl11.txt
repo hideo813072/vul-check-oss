@@ -70,7 +70,7 @@ migration
 tool has been developed to aid this process.
 Quick Navigation
 KEYS |
-11.0.29 |
+11.0.30 |
 Browse |
 Archives
 Release Integrity
@@ -91,49 +91,49 @@ mirrors (at the end of the mirrors list) that should be
 available.
 Other mirrors:
 https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)
-11.0.29
+11.0.30
 Please see the
 README
 file for packaging information. It explains what every distribution contains.
 Binary Distributions
 Core:
-[apache-tomcat-11.0.29.zip] zip
-( [apache-tomcat-11.0.29.zip.asc] pgp,
-[apache-tomcat-11.0.29.zip.sha512] sha512)
-[apache-tomcat-11.0.29.tar.gz] tar.gz
-( [apache-tomcat-11.0.29.tar.gz.asc] pgp,
-[apache-tomcat-11.0.29.tar.gz.sha512] sha512)
-[apache-tomcat-11.0.29-windows-x64.zip] Windows zip
-( [apache-tomcat-11.0.29-windows-x64.zip.asc] pgp,
-[apache-tomcat-11.0.29-windows-x64.zip.sha512] sha512)
+[apache-tomcat-11.0.30.zip] zip
+( [apache-tomcat-11.0.30.zip.asc] pgp,
+[apache-tomcat-11.0.30.zip.sha512] sha512)
+[apache-tomcat-11.0.30.tar.gz] tar.gz
+( [apache-tomcat-11.0.30.tar.gz.asc] pgp,
+[apache-tomcat-11.0.30.tar.gz.sha512] sha512)
+[apache-tomcat-11.0.30-windows-x64.zip] Windows zip
+( [apache-tomcat-11.0.30-windows-x64.zip.asc] pgp,
+[apache-tomcat-11.0.30-windows-x64.zip.sha512] sha512)
 Windows Service Installer
-( [apache-tomcat-11.0.29.exe.asc] pgp,
-[apache-tomcat-11.0.29.exe.sha512] sha512)
+( [apache-tomcat-11.0.30.exe.asc] pgp,
+[apache-tomcat-11.0.30.exe.sha512] sha512)
 Full documentation:
-[apache-tomcat-11.0.29-fulldocs.tar.gz] tar.gz
-( [apache-tomcat-11.0.29-fulldocs.tar.gz.asc] pgp,
-[apache-tomcat-11.0.29-fulldocs.tar.gz.sha512] sha512)
+[apache-tomcat-11.0.30-fulldocs.tar.gz] tar.gz
+( [apache-tomcat-11.0.30-fulldocs.tar.gz.asc] pgp,
+[apache-tomcat-11.0.30-fulldocs.tar.gz.sha512] sha512)
 Deployer:
-[apache-tomcat-11.0.29-deployer.zip] zip
-( [apache-tomcat-11.0.29-deployer.zip.asc] pgp,
-[apache-tomcat-11.0.29-deployer.zip.sha512] sha512)
-[apache-tomcat-11.0.29-deployer.tar.gz] tar.gz
-( [apache-tomcat-11.0.29-deployer.tar.gz.asc] pgp,
-[apache-tomcat-11.0.29-deployer.tar.gz.sha512] sha512)
+[apache-tomcat-11.0.30-deployer.zip] zip
+( [apache-tomcat-11.0.30-deployer.zip.asc] pgp,
+[apache-tomcat-11.0.30-deployer.zip.sha512] sha512)
+[apache-tomcat-11.0.30-deployer.tar.gz] tar.gz
+( [apache-tomcat-11.0.30-deployer.tar.gz.asc] pgp,
+[apache-tomcat-11.0.30-deployer.tar.gz.sha512] sha512)
 Embedded:
-[apache-tomcat-11.0.29-embed.tar.gz] tar.gz
-( [apache-tomcat-11.0.29-embed.tar.gz.asc] pgp,
-[apache-tomcat-11.0.29-embed.tar.gz.sha512] sha512)
-[apache-tomcat-11.0.29-embed.zip] zip
-( [apache-tomcat-11.0.29-embed.zip.asc] pgp,
-[apache-tomcat-11.0.29-embed.zip.sha512] sha512)
+[apache-tomcat-11.0.30-embed.tar.gz] tar.gz
+( [apache-tomcat-11.0.30-embed.tar.gz.asc] pgp,
+[apache-tomcat-11.0.30-embed.tar.gz.sha512] sha512)
+[apache-tomcat-11.0.30-embed.zip] zip
+( [apache-tomcat-11.0.30-embed.zip.asc] pgp,
+[apache-tomcat-11.0.30-embed.zip.sha512] sha512)
 Source Code Distributions
-[apache-tomcat-11.0.29-src.tar.gz] tar.gz
-( [apache-tomcat-11.0.29-src.tar.gz.asc] pgp,
-[apache-tomcat-11.0.29-src.tar.gz.sha512] sha512)
-[apache-tomcat-11.0.29-src.zip] zip
-( [apache-tomcat-11.0.29-src.zip.asc] pgp,
-[apache-tomcat-11.0.29-src.zip.sha512] sha512)
+[apache-tomcat-11.0.30-src.tar.gz] tar.gz
+( [apache-tomcat-11.0.30-src.tar.gz.asc] pgp,
+[apache-tomcat-11.0.30-src.tar.gz.sha512] sha512)
+[apache-tomcat-11.0.30-src.zip] zip
+( [apache-tomcat-11.0.30-src.zip.asc] pgp,
+[apache-tomcat-11.0.30-src.zip.sha512] sha512)
 Apache Tomcat, Tomcat, Apache, the Apache Tomcat logo and the Apache logo
 are either registered trademarks or trademarks of the Apache Software
 Foundation.

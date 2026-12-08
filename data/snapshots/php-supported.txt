@@ -3,6 +3,7 @@ Documentation
 Get Involved
 Help
 Search docs
+Balcan PHP 2027
 Getting Started
 Introduction
 A simple tutorial

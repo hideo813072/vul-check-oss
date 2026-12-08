@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T07:37:06Z",
+ "generated_at": "2026-12-08T20:18:52Z",
  "products": [
   {
    "id": "php",
@@ -9,7 +9,7 @@
      "id": "php-releases",
      "title": "リリース一覧 (JSON)",
      "url": "https://www.php.net/releases/?json",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-11-19T15:49:58Z",
      "changes": [
       {
@@ -31,7 +31,7 @@
      "id": "php-changelog8",
      "title": "ChangeLog 8.x",
      "url": "https://www.php.net/ChangeLog-8.php",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-05T17:05:41Z",
      "changes": [
       {
@@ -125,9 +125,17 @@
      "id": "php-supported",
      "title": "サポート状況",
      "url": "https://www.php.net/supported-versions.php",
-     "last_checked": "2026-12-08T07:37:06Z",
-     "last_changed": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
+     "last_changed": "2026-12-08T20:18:52Z",
      "changes": [
+      {
+       "at": "2026-12-08T20:18:52Z",
+       "added": [
+        "Balcan PHP 2027"
+       ],
+       "added_total": 1,
+       "removed_total": 0
+      },
       {
        "at": "2026-12-08T07:37:06Z",
        "added": [
@@ -224,20 +232,12 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-29T08:39:34Z",
-       "added": [
-        "10 days ago"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
      "status": "ok",
      "error": null,
-     "lines": 200,
+     "lines": 201,
      "consecutive_errors": 0
     }
    ]
@@ -250,7 +250,7 @@
      "id": "httpd-vuln24",
      "title": "脆弱性情報 (2.4)",
      "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -263,7 +263,7 @@
      "id": "httpd-download",
      "title": "ダウンロードページ",
      "url": "https://httpd.apache.org/download.cgi",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -276,7 +276,7 @@
      "id": "httpd-dist",
      "title": "配布ディレクトリ",
      "url": "https://downloads.apache.org/httpd/",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -295,7 +295,7 @@
      "id": "tomcat-sec11",
      "title": "セキュリティ情報 (11.x)",
      "url": "https://tomcat.apache.org/security-11.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-11-19T21:25:16Z",
      "changes": [
       {
@@ -356,7 +356,7 @@
      "id": "tomcat-sec10",
      "title": "セキュリティ情報 (10.1.x)",
      "url": "https://tomcat.apache.org/security-10.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-11-19T21:25:16Z",
      "changes": [
       {
@@ -417,7 +417,7 @@
      "id": "tomcat-sec9",
      "title": "セキュリティ情報 (9.x)",
      "url": "https://tomcat.apache.org/security-9.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-11-19T21:25:16Z",
      "changes": [
       {
@@ -478,9 +478,50 @@
      "id": "tomcat-dl11",
      "title": "ダウンロード (11.x)",
      "url": "https://tomcat.apache.org/download-11.cgi",
-     "last_checked": "2026-12-08T07:37:06Z",
-     "last_changed": "2026-11-30T07:59:33Z",
+     "last_checked": "2026-12-08T20:18:52Z",
+     "last_changed": "2026-12-08T20:18:52Z",
      "changes": [
+      {
+       "at": "2026-12-08T20:18:52Z",
+       "added": [
+        "11.0.30 |",
+        "11.0.30",
+        "[apache-tomcat-11.0.30.zip] zip",
+        "( [apache-tomcat-11.0.30.zip.asc] pgp,",
+        "[apache-tomcat-11.0.30.zip.sha512] sha512)",
+        "[apache-tomcat-11.0.30.tar.gz] tar.gz",
+        "( [apache-tomcat-11.0.30.tar.gz.asc] pgp,",
+        "[apache-tomcat-11.0.30.tar.gz.sha512] sha512)",
+        "[apache-tomcat-11.0.30-windows-x64.zip] Windows zip",
+        "( [apache-tomcat-11.0.30-windows-x64.zip.asc] pgp,",
+        "[apache-tomcat-11.0.30-windows-x64.zip.sha512] sha512)",
+        "( [apache-tomcat-11.0.30.exe.asc] pgp,",
+        "[apache-tomcat-11.0.30.exe.sha512] sha512)",
+        "[apache-tomcat-11.0.30-fulldocs.tar.gz] tar.gz",
+        "( [apache-tomcat-11.0.30-fulldocs.tar.gz.asc] pgp,",
+        "[apache-tomcat-11.0.30-fulldocs.tar.gz.sha512] sha512)",
+        "[apache-tomcat-11.0.30-deployer.zip] zip",
+        "( [apache-tomcat-11.0.30-deployer.zip.asc] pgp,",
+        "[apache-tomcat-11.0.30-deployer.zip.sha512] sha512)",
+        "[apache-tomcat-11.0.30-deployer.tar.gz] tar.gz",
+        "( [apache-tomcat-11.0.30-deployer.tar.gz.asc] pgp,",
+        "[apache-tomcat-11.0.30-deployer.tar.gz.sha512] sha512)",
+        "[apache-tomcat-11.0.30-embed.tar.gz] tar.gz",
+        "( [apache-tomcat-11.0.30-embed.tar.gz.asc] pgp,",
+        "[apache-tomcat-11.0.30-embed.tar.gz.sha512] sha512)",
+        "[apache-tomcat-11.0.30-embed.zip] zip",
+        "( [apache-tomcat-11.0.30-embed.zip.asc] pgp,",
+        "[apache-tomcat-11.0.30-embed.zip.sha512] sha512)",
+        "[apache-tomcat-11.0.30-src.tar.gz] tar.gz",
+        "( [apache-tomcat-11.0.30-src.tar.gz.asc] pgp,",
+        "[apache-tomcat-11.0.30-src.tar.gz.sha512] sha512)",
+        "[apache-tomcat-11.0.30-src.zip] zip",
+        "( [apache-tomcat-11.0.30-src.zip.asc] pgp,",
+        "[apache-tomcat-11.0.30-src.zip.sha512] sha512)"
+       ],
+       "added_total": 34,
+       "removed_total": 34
+      },
       {
        "at": "2026-11-30T07:59:33Z",
        "added": [
@@ -552,14 +593,6 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-21T23:06:24Z",
-       "added": [
-        "https://dlcdn.apache.org/https://downloads.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -572,7 +605,7 @@
      "id": "tomcat-dl10",
      "title": "ダウンロード (10.1.x)",
      "url": "https://tomcat.apache.org/download-10.cgi",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-06T23:16:15Z",
      "changes": [
       {
@@ -666,9 +699,53 @@
      "id": "tomcat-dl9",
      "title": "ダウンロード (9.x)",
      "url": "https://tomcat.apache.org/download-90.cgi",
-     "last_checked": "2026-12-08T07:37:06Z",
-     "last_changed": "2026-11-30T07:59:33Z",
+     "last_checked": "2026-12-08T20:18:52Z",
+     "last_changed": "2026-12-08T20:18:52Z",
      "changes": [
+      {
+       "at": "2026-12-08T20:18:52Z",
+       "added": [
+        "9.0.125 |",
+        "9.0.125",
+        "[apache-tomcat-9.0.125.zip] zip",
+        "( [apache-tomcat-9.0.125.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125.zip.sha512] sha512)",
+        "[apache-tomcat-9.0.125.tar.gz] tar.gz",
+        "( [apache-tomcat-9.0.125.tar.gz.asc] pgp,",
+        "[apache-tomcat-9.0.125.tar.gz.sha512] sha512)",
+        "[apache-tomcat-9.0.125-windows-x86.zip] 32-bit Windows zip",
+        "( [apache-tomcat-9.0.125-windows-x86.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125-windows-x86.zip.sha512] sha512)",
+        "[apache-tomcat-9.0.125-windows-x64.zip] 64-bit Windows zip",
+        "( [apache-tomcat-9.0.125-windows-x64.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125-windows-x64.zip.sha512] sha512)",
+        "( [apache-tomcat-9.0.125.exe.asc] pgp,",
+        "[apache-tomcat-9.0.125.exe.sha512] sha512)",
+        "[apache-tomcat-9.0.125-fulldocs.tar.gz] tar.gz",
+        "( [apache-tomcat-9.0.125-fulldocs.tar.gz.asc] pgp,",
+        "[apache-tomcat-9.0.125-fulldocs.tar.gz.sha512] sha512)",
+        "[apache-tomcat-9.0.125-deployer.zip] zip",
+        "( [apache-tomcat-9.0.125-deployer.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125-deployer.zip.sha512] sha512)",
+        "[apache-tomcat-9.0.125-deployer.tar.gz] tar.gz",
+        "( [apache-tomcat-9.0.125-deployer.tar.gz.asc] pgp,",
+        "[apache-tomcat-9.0.125-deployer.tar.gz.sha512] sha512)",
+        "[apache-tomcat-9.0.125-embed.tar.gz] tar.gz",
+        "( [apache-tomcat-9.0.125-embed.tar.gz.asc] pgp,",
+        "[apache-tomcat-9.0.125-embed.tar.gz.sha512] sha512)",
+        "[apache-tomcat-9.0.125-embed.zip] zip",
+        "( [apache-tomcat-9.0.125-embed.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125-embed.zip.sha512] sha512)",
+        "[apache-tomcat-9.0.125-src.tar.gz] tar.gz",
+        "( [apache-tomcat-9.0.125-src.tar.gz.asc] pgp,",
+        "[apache-tomcat-9.0.125-src.tar.gz.sha512] sha512)",
+        "[apache-tomcat-9.0.125-src.zip] zip",
+        "( [apache-tomcat-9.0.125-src.zip.asc] pgp,",
+        "[apache-tomcat-9.0.125-src.zip.sha512] sha512)"
+       ],
+       "added_total": 37,
+       "removed_total": 37
+      },
       {
        "at": "2026-11-30T07:59:33Z",
        "added": [
@@ -740,14 +817,6 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-19T21:25:16Z",
-       "added": [
-        "https://dlcdn.apache.org/https://downloads.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -766,7 +835,7 @@
      "id": "node-vuln",
      "title": "脆弱性ブログ",
      "url": "https://nodejs.org/en/blog/vulnerability",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-03T11:23:58Z",
      "changes": [
       {
@@ -807,7 +876,7 @@
      "id": "node-dist",
      "title": "リリース一覧 (dist/index.json)",
      "url": "https://nodejs.org/dist/index.json",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-01T10:46:07Z",
      "changes": [
       {
@@ -843,7 +912,7 @@
      "id": "openssl-vuln",
      "title": "脆弱性一覧",
      "url": "https://openssl-library.org/news/vulnerabilities/",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -951,7 +1020,7 @@
      "id": "openssl-news",
      "title": "ニュース",
      "url": "https://openssl-library.org/news/",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -964,7 +1033,7 @@
      "id": "openssl-source",
      "title": "ソース/リリース",
      "url": "https://openssl-library.org/source/",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -1009,7 +1078,7 @@
      "id": "openssh-security",
      "title": "セキュリティ情報",
      "url": "https://www.openssh.com/security.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -1022,7 +1091,7 @@
      "id": "openssh-release",
      "title": "リリースノート",
      "url": "https://www.openssh.com/releasenotes.html",
-     "last_checked": "2026-12-08T07:37:06Z",
+     "last_checked": "2026-12-08T20:18:52Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
