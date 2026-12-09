@@ -48,26 +48,26 @@ archive download site.
 Apache httpd for Microsoft Windows is available from
 a number of third party vendors.
 Stable Release - Latest Version:
-2.4.71 (released 2026-11-11)
-Apache HTTP Server 2.4.71 (httpd): 2.4.71 is the latest available version 2026-11-11¶
+2.4.72 (released 2026-12-09)
+Apache HTTP Server 2.4.72 (httpd): 2.4.72 is the latest available version 2026-12-09¶
 The Apache HTTP Server Project is pleased to
 announce the
-release of version 2.4.71 of the Apache HTTP Server ("Apache" and "httpd").
+release of version 2.4.72 of the Apache HTTP Server ("Apache" and "httpd").
 This version of Apache is our latest GA release of the new generation 2.4.x
 branch of Apache HTTPD and represents fifteen years of innovation by the
 project, and is recommended over all previous releases!
 For details, see the Official
 Announcement and
 the CHANGES_2.4 and
-CHANGES_2.4.71 lists.
-Source: [httpd-2.4.71.tar.bz2] httpd-2.4.71.tar.bz2
-[ [httpd-2.4.71.tar.bz2.asc] PGP ] [
-[httpd-2.4.71.tar.bz2.sha256] SHA256 ] [
-[httpd-2.4.71.tar.bz2.sha512] SHA512 ]
-Source: [httpd-2.4.71.tar.gz] httpd-2.4.71.tar.gz [
-[httpd-2.4.71.tar.gz.asc] PGP ] [
-[httpd-2.4.71.tar.gz.sha256] SHA256 ] [
-[httpd-2.4.71.tar.gz.sha512] SHA512 ]
+CHANGES_2.4.72 lists.
+Source: [httpd-2.4.72.tar.bz2] httpd-2.4.72.tar.bz2
+[ [httpd-2.4.72.tar.bz2.asc] PGP ] [
+[httpd-2.4.72.tar.bz2.sha256] SHA256 ] [
+[httpd-2.4.72.tar.bz2.sha512] SHA512 ]
+Source: [httpd-2.4.72.tar.gz] httpd-2.4.72.tar.gz [
+[httpd-2.4.72.tar.gz.asc] PGP ] [
+[httpd-2.4.72.tar.gz.sha256] SHA256 ] [
+[httpd-2.4.72.tar.gz.sha512] SHA512 ]
 Security and official patches
 Other files
 Files for Microsoft Windows

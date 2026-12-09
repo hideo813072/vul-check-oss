@@ -55,8 +55,6 @@ Garbage Collection
 DTrace Dynamic Tracing
 Function Reference
 Affecting PHP's Behaviour
-Audio Formats Manipulation
-Authentication Services
 Command Line Specific Extensions
 Compression and Archive Extensions
 Cryptography Extensions
@@ -68,11 +66,9 @@ Character Encoding Support
 Image Processing and Generation
 Mail Related Extensions
 Mathematical Extensions
-Non-Text MIME Output
 Process Control Extensions
 Other Basic Extensions
 Other Services
-Search Engine Extensions
 Server Specific Extensions
 Session Extensions
 Text Processing
@@ -80,7 +76,6 @@ Variable and Type Related Extensions
 Web Services
 Windows Only Extensions
 XML Manipulation
-GUI Extensions
 Keyboard Shortcuts
 ?
 This help
