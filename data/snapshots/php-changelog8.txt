@@ -55,8 +55,6 @@ Garbage Collection
 DTrace Dynamic Tracing
 Function Reference
 Affecting PHP's Behaviour
-Audio Formats Manipulation
-Authentication Services
 Command Line Specific Extensions
 Compression and Archive Extensions
 Cryptography Extensions
@@ -68,11 +66,9 @@ Character Encoding Support
 Image Processing and Generation
 Mail Related Extensions
 Mathematical Extensions
-Non-Text MIME Output
 Process Control Extensions
 Other Basic Extensions
 Other Services
-Search Engine Extensions
 Server Specific Extensions
 Session Extensions
 Text Processing
@@ -80,7 +76,6 @@ Variable and Type Related Extensions
 Web Services
 Windows Only Extensions
 XML Manipulation
-GUI Extensions
 Keyboard Shortcuts
 ?
 This help
@@ -398,3 +393,8 @@ Fixed bug GH-24990 (Statement unusable after a failed execute()).
 PGSQL:
 Fixed the pg_insert(), pg_update() and pg_delete() flag error messages, which did not name the set of flags actually accepted.
 Fixed the class name casing of pg_close_stmt()'s connection parameter.
+Enabled 64 bits support for pg_lo_truncate()/pg_lo_tell() if the server supports it.
+pg_fetch_object() now surfaces non-instantiable class errors before fetching, resolves the constructor via the get_constructor handler, and reports the empty-constructor ValueError on the $constructor_args argument.
+Phar:
+Fixed bug GH-25093 (Phar::webPhar() redirect reads past the request URI).
+Fixed bug GH-25089 (Heap buffer over-read via crafted alias size in zip-based phar).
