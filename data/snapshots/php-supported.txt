@@ -1,7 +1,7 @@
 Downloads
 Documentation
-Get Involved
-Help
+Contributing
+Community
 Search docs
 Getting Started
 Introduction
@@ -180,8 +180,8 @@ Contact
 Other PHP.net sites
 Learn
 Documentation
-Get Involved
-Help
+Contributing
+Community
 The PHP Foundation
 About the Foundation
 Sponsor
