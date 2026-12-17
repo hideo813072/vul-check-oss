@@ -3,6 +3,7 @@ Documentation
 Contributing
 Community
 Search docs
+Upcoming Critical PHP Security Release
 Getting Started
 Introduction
 A simple tutorial
