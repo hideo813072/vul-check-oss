@@ -3,7 +3,7 @@ OpenSSH
 Security
 OpenSSH is developed with the same rigorous security process that the
 OpenBSD group is famous for. If you wish to report a security issue in
-OpenSSH, please contact the private developers list <openssh@openssh.com>.
+OpenSSH, please contact the private developers list <openssh@openssh.org>.
 For more information, see the
 OpenBSD security page.
 April 9, 2025

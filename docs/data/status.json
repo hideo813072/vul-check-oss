@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T09:38:45Z",
+ "generated_at": "2026-12-17T16:28:16Z",
  "products": [
   {
    "id": "php",
@@ -9,7 +9,7 @@
      "id": "php-releases",
      "title": "リリース一覧 (JSON)",
      "url": "https://www.php.net/releases/?json",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-11-19T15:49:58Z",
      "changes": [
       {
@@ -31,9 +31,56 @@
      "id": "php-changelog8",
      "title": "ChangeLog 8.x",
      "url": "https://www.php.net/ChangeLog-8.php",
-     "last_checked": "2026-12-17T09:38:45Z",
-     "last_changed": "2026-12-11T20:44:12Z",
+     "last_checked": "2026-12-17T16:28:16Z",
+     "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
+      {
+       "at": "2026-12-17T16:28:16Z",
+       "added": [
+        "Contributing",
+        "Community",
+        "PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!",
+        "Version 8.6.1",
+        "17 Dec 2026",
+        "Apache:",
+        "Fixed GHSA-6mvj-rw88-vq2q (PHP Apache module use-after-free during internal redirects). (CVE-2026-151113)",
+        "Fixed GHSA-q3c8-9r63-7m6r (PHP Apache module memory corruption after an included script is aborted). (CVE-2026-150630)",
+        "Fixed GHSA-626f-5vcj-8h2p (Temporary files left behind by aborted requests can fill the disk). (CVE-2024-8928)",
+        "Fixed zend_mm_alloc_pages() not retrying the allocation after zend_mm_gc() freed pages.",
+        "Fixed AST printing of interface extends list as implements.",
+        "Fixed AST printing dropping fully qualified and namespace-relative prefixes of class names in implements, catch, and trait use lists.",
+        "Fixed AST export dropping the braces of dynamic class constant fetches.",
+        "Fixed bug GH-25238 (ReflectionProperty::isInitialized() skips lazy init once cached).",
+        "Fixed bug GH-25265 (Misaligned read for virtual internal props in hooked subclass).",
+        "Fixed bug GH-25314 (Assertion in ZEND_DO_FCALL: reference returned by &__get() reaches property hook TMP result).",
+        "Fix support for never-returning functions in PFAs.",
+        "Fixed bug GH-25302 (Use-after-free in zend_compile_const_decl() with OPcache during concurrent compilation).",
+        "Fixed use-after-free when the error handler releases a string while an \"Illegal string offset\" warning is raised for its offset in a read, ?? or nested isset()/empty().",
+        "Fixed partial function applications in eval'd or included code, or in class constants, reusing a stale cached function with wrong bound arguments.",
+        "Fixed anonymous class names being truncated at the NUL byte in error messages, the error log, and HTML and XML-RPC error output.",
+        "Fixed AST printing dropping readonly on promoted constructor parameters.",
+        "Fixed bug GH-25311 (Assertion ret == SUCCESS in array_map()/array_filter() after delayed out-of-memory).",
+        "Fixed AST export of by-reference property hooks.",
+        "Fixed AST export of property hook parameter lists and attributes.",
+        "Fixed object_properties_load() adding integer keys to property tables, which made the properties unreadable and clone hit an assertion.",
+        "Fixed bug GH-25571 (Incorrect null handlers when generating unspecialized Zend VMs).",
+        "Fixed propagation of public(set) of readonly trait property.",
+        "Fixed bug GH-25313 (Assertion !EG(exception) in ZEND_FE_FREE when unpacking a generator into a by-ref parameter throws).",
+        "Fixed float literals losing precision in AST export.",
+        "Fixed arrow functions not capturing variables in partial application args.",
+        "Fixed bug GH-25379 (array_map() foreach optimization changes callback semantics).",
+        "Fix OSS-Fuzz #588264417.",
+        "Fixed partial application treating methods named assert() as the global assert().",
+        "Fixed bug GH-25788 (clone() with properties corrupts memory with JIT when __clone() keeps a reference and the result is discarded).",
+        "Fixed bug GH-24701 (Use-after-free on typed trait constants during opcache preload).",
+        "Fixed NULL dereference at startup when the ini file found in the search path has an absolute path exceeding MAXPATHLEN.",
+        "Fixed leak when exception is thrown from a destructor during GC.",
+        "Fixed GHSA-2cjx-4p9f-p5vq (Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service). (CVE-2026-150739)",
+        "Fixed truncated timezone name for UTC offsets of 100 hours or more created by DateTime::createFromFormat()."
+       ],
+       "added_total": 190,
+       "removed_total": 193
+      },
       {
        "at": "2026-12-11T20:44:12Z",
        "added": [
@@ -109,14 +156,6 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-29T08:39:34Z",
-       "added": [
-        "PHP 8.6.0 Released!"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -129,7 +168,7 @@
      "id": "php-supported",
      "title": "サポート状況",
      "url": "https://www.php.net/supported-versions.php",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-17T09:38:45Z",
      "changes": [
       {
@@ -244,7 +283,7 @@
      "id": "httpd-vuln24",
      "title": "脆弱性情報 (2.4)",
      "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -305,7 +344,7 @@
      "id": "httpd-download",
      "title": "ダウンロードページ",
      "url": "https://httpd.apache.org/download.cgi",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -338,7 +377,7 @@
      "id": "httpd-dist",
      "title": "配布ディレクトリ",
      "url": "https://downloads.apache.org/httpd/",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -378,7 +417,7 @@
      "id": "tomcat-sec11",
      "title": "セキュリティ情報 (11.x)",
      "url": "https://tomcat.apache.org/security-11.html",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -486,7 +525,7 @@
      "id": "tomcat-sec10",
      "title": "セキュリティ情報 (10.1.x)",
      "url": "https://tomcat.apache.org/security-10.html",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -594,7 +633,7 @@
      "id": "tomcat-sec9",
      "title": "セキュリティ情報 (9.x)",
      "url": "https://tomcat.apache.org/security-9.html",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -702,9 +741,17 @@
      "id": "tomcat-dl11",
      "title": "ダウンロード (11.x)",
      "url": "https://tomcat.apache.org/download-11.cgi",
-     "last_checked": "2026-12-17T09:38:45Z",
-     "last_changed": "2026-12-16T21:39:58Z",
+     "last_checked": "2026-12-17T16:28:16Z",
+     "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
+      {
+       "at": "2026-12-17T16:28:16Z",
+       "added": [
+        "https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-16T21:39:58Z",
        "added": [
@@ -809,14 +856,6 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-30T00:00:24Z",
-       "added": [
-        "https://dlcdn.apache.org/https://downloads.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -829,7 +868,7 @@
      "id": "tomcat-dl10",
      "title": "ダウンロード (10.1.x)",
      "url": "https://tomcat.apache.org/download-10.cgi",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-17T02:17:20Z",
      "changes": [
       {
@@ -960,7 +999,7 @@
      "id": "tomcat-dl9",
      "title": "ダウンロード (9.x)",
      "url": "https://tomcat.apache.org/download-90.cgi",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-17T09:38:45Z",
      "changes": [
       {
@@ -1096,9 +1135,17 @@
      "id": "node-vuln",
      "title": "脆弱性ブログ",
      "url": "https://nodejs.org/en/blog/vulnerability",
-     "last_checked": "2026-12-17T09:38:45Z",
-     "last_changed": "2026-12-10T09:27:27Z",
+     "last_checked": "2026-12-17T16:28:16Z",
+     "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
+      {
+       "at": "2026-12-17T16:28:16Z",
+       "added": [
+        "v26.15.1Latest LTSv27.0.0-alpha.0.3.0Latest Alpha"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-10T09:27:27Z",
        "added": [
@@ -1154,9 +1201,17 @@
      "id": "node-dist",
      "title": "リリース一覧 (dist/index.json)",
      "url": "https://nodejs.org/dist/index.json",
-     "last_checked": "2026-12-17T09:38:45Z",
-     "last_changed": "2026-12-10T09:27:27Z",
+     "last_checked": "2026-12-17T16:28:16Z",
+     "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
+      {
+       "at": "2026-12-17T16:28:16Z",
+       "added": [
+        "{\"date\": \"2026-12-17\", \"lts\": \"Lithium\", \"security\": false, \"version\": \"v26.15.1\"}"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-10T09:27:27Z",
        "added": [
@@ -1206,7 +1261,7 @@
      "id": "openssl-vuln",
      "title": "脆弱性一覧",
      "url": "https://openssl-library.org/news/vulnerabilities/",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -1314,7 +1369,7 @@
      "id": "openssl-news",
      "title": "ニュース",
      "url": "https://openssl-library.org/news/",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -1327,7 +1382,7 @@
      "id": "openssl-source",
      "title": "ソース/リリース",
      "url": "https://openssl-library.org/source/",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -1372,9 +1427,18 @@
      "id": "openssh-security",
      "title": "セキュリティ情報",
      "url": "https://www.openssh.com/security.html",
-     "last_checked": "2026-12-17T09:38:45Z",
-     "last_changed": null,
-     "changes": [],
+     "last_checked": "2026-12-17T16:28:16Z",
+     "last_changed": "2026-12-17T16:28:16Z",
+     "changes": [
+      {
+       "at": "2026-12-17T16:28:16Z",
+       "added": [
+        "OpenSSH, please contact the private developers list <openssh@openssh.org>."
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      }
+     ],
      "baseline_at": "2026-11-19T12:29:04Z",
      "status": "ok",
      "error": null,
@@ -1385,7 +1449,7 @@
      "id": "openssh-release",
      "title": "リリースノート",
      "url": "https://www.openssh.com/releasenotes.html",
-     "last_checked": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T16:28:16Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",

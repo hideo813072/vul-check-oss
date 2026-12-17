@@ -3,6 +3,7 @@
 {"date": "2026-11-16", "lts": false, "security": false, "version": "v27.0.0-alpha.0.1.1"}
 {"date": "2026-11-12", "lts": false, "security": false, "version": "v27.0.0-alpha.0.1.0"}
 {"date": "2026-10-29", "lts": false, "security": false, "version": "v27.0.0-alpha.0.0.0"}
+{"date": "2026-12-17", "lts": "Lithium", "security": false, "version": "v26.15.1"}
 {"date": "2026-12-07", "lts": "Lithium", "security": true, "version": "v26.15.0"}
 {"date": "2026-11-30", "lts": "Lithium", "security": false, "version": "v26.14.0"}
 {"date": "2026-11-10", "lts": "Lithium", "security": true, "version": "v26.13.1"}
@@ -27,4 +28,3 @@
 {"date": "2026-05-06", "lts": false, "security": false, "version": "v26.1.0"}
 {"date": "2026-05-05", "lts": false, "security": false, "version": "v26.0.0"}
 {"date": "2026-03-31", "lts": false, "security": false, "version": "v25.9.0"}
-{"date": "2026-03-24", "lts": false, "security": true, "version": "v25.8.2"}

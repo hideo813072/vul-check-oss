@@ -1,9 +1,9 @@
 Downloads
 Documentation
-Get Involved
-Help
+Contributing
+Community
 Search docs
-Balcan PHP 2027
+PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!
 Getting Started
 Introduction
 A simple tutorial
@@ -100,6 +100,216 @@ Goto search
 Focus search box
 PHP 8 ChangeLog
 8.6 | 8.5 | 8.4 | 8.3 | 8.2 | 8.1 | 8.0
+Version 8.6.1
+17 Dec 2026
+Apache:
+Fixed GHSA-6mvj-rw88-vq2q (PHP Apache module use-after-free during internal redirects). (CVE-2026-151113)
+Fixed GHSA-q3c8-9r63-7m6r (PHP Apache module memory corruption after an included script is aborted). (CVE-2026-150630)
+Core:
+Fixed GHSA-626f-5vcj-8h2p (Temporary files left behind by aborted requests can fill the disk). (CVE-2024-8928)
+Fixed zend_mm_alloc_pages() not retrying the allocation after zend_mm_gc() freed pages.
+Fixed AST printing of interface extends list as implements.
+Fixed AST printing dropping fully qualified and namespace-relative prefixes of class names in implements, catch, and trait use lists.
+Fixed AST export dropping the braces of dynamic class constant fetches.
+Fixed bug GH-25238 (ReflectionProperty::isInitialized() skips lazy init once cached).
+Fixed bug GH-25265 (Misaligned read for virtual internal props in hooked subclass).
+Fixed bug GH-25314 (Assertion in ZEND_DO_FCALL: reference returned by &__get() reaches property hook TMP result).
+Fix support for never-returning functions in PFAs.
+Fixed bug GH-25302 (Use-after-free in zend_compile_const_decl() with OPcache during concurrent compilation).
+Fixed use-after-free when the error handler releases a string while an "Illegal string offset" warning is raised for its offset in a read, ?? or nested isset()/empty().
+Fixed partial function applications in eval'd or included code, or in class constants, reusing a stale cached function with wrong bound arguments.
+Fixed anonymous class names being truncated at the NUL byte in error messages, the error log, and HTML and XML-RPC error output.
+Fixed AST printing dropping readonly on promoted constructor parameters.
+Fixed bug GH-25311 (Assertion ret == SUCCESS in array_map()/array_filter() after delayed out-of-memory).
+Fixed AST export of by-reference property hooks.
+Fixed AST export of property hook parameter lists and attributes.
+Fixed object_properties_load() adding integer keys to property tables, which made the properties unreadable and clone hit an assertion.
+Fixed bug GH-25571 (Incorrect null handlers when generating unspecialized Zend VMs).
+Fixed propagation of public(set) of readonly trait property.
+Fixed bug GH-25313 (Assertion !EG(exception) in ZEND_FE_FREE when unpacking a generator into a by-ref parameter throws).
+Fixed float literals losing precision in AST export.
+Fixed arrow functions not capturing variables in partial application args.
+Fixed bug GH-25379 (array_map() foreach optimization changes callback semantics).
+Fix OSS-Fuzz #588264417.
+Fixed partial application treating methods named assert() as the global assert().
+Fixed bug GH-25788 (clone() with properties corrupts memory with JIT when __clone() keeps a reference and the result is discarded).
+Fixed bug GH-24701 (Use-after-free on typed trait constants during opcache preload).
+Fixed NULL dereference at startup when the ini file found in the search path has an absolute path exceeding MAXPATHLEN.
+Fixed leak when exception is thrown from a destructor during GC.
+Date:
+Fixed GHSA-2cjx-4p9f-p5vq (Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service). (CVE-2026-150739)
+Update timelib to 2026.03 (Derick)
+Fixed truncated timezone name for UTC offsets of 100 hours or more created by DateTime::createFromFormat().
+FPM:
+Fixed GHSA-q8fm-p8fx-h6r6 (PHP-FPM sample status page XSS via status values inserted as HTML). (CVE-2026-150387)
+Fixed stack buffer overflow when logging an error with errno text and log_limit above 2048.
+MySQLnd:
+Fixed GHSA-2pc2-jj6q-5rph (MySQL string escaping bypass with the gb18030 charset can lead to SQL injection). (CVE-2026-151070)
+Fixed GHSA-588p-2r25-9crr (Mysqlnd over-reads in greeting and column definition packets). (CVE-2026-151083)
+PDO_Firebird:
+Fixed GHSA-jh9v-8282-q3w8 (PDO Firebird BLOB fetch can return uninitialized memory). (CVE-2026-151112)
+Fixed stack buffer overflow with long connection user names, passwords, charsets, or roles.
+Session:
+Fixed GHSA-8mvj-9vcm-2r68 (Session files handler leaks path existence in strict mode). (CVE-2026-150728)
+Fixed session upload progress to respect session.use_only_cookies.
+Fixed files save handler GC following symlinked subdirectories when session.save_path sets a directory depth.
+SOAP:
+Fixed GHSA-m3cq-rxj5-32q9 (SOAP WSDL schema attribute that refers to itself can crash PHP). (CVE-2026-151055)
+Fixed GHSA-2j6r-mvv5-p6pf (SOAP WSDL schema group references resolved without a depth limit can crash PHP). (CVE-2026-151056)
+Fixed bug GH-25267 (NULL dereference in to_xml_any() with integer key).
+Fixed bug GH-25303 (NULL encoder dereference in to_xml_list() error message).
+Fixed NULL dereference in SoapServer::handle() with an empty Body and a SOAPAction matching an RPC operation.
+Fixed bug GH-25628 (SOAP crashes when importing the XMLDSIG schema).
+Standard:
+Fixed GHSA-8w5p-3fr7-83xp (Shell escaping bypass with legacy charsets can lead to command injection). (CVE-2026-128988)
+Fixed GHSA-m3cg-vcm6-v2vc (Stale multibyte state in shell escaping can hang requests on ZTS builds). (CVE-2026-150185)
+Fixed bug GH-25474 (version_compare() treats large numeric parts as equal on 64-bit Windows).
+Fixed bug GH-25387 (Uploaded files leak in request_parse_body()).
+Fixed uninitialized $errno in stream_socket_client() and fsockopen() for an unknown transport.
+Fixed bug GH-24743 (var_export() ignores exceptions from lazy object initialization).
+Fixed memory leak in get_meta_tags() when a tag opens while an attribute value is expected.
+Fixed getimagesize() reporting wrapped dimensions for XBM images with out-of-range width or height.
+Fixed JIT freeing the previous include_path returned by set_include_path() while it is still in use.
+Fixed bug GH-25746 (array_column() crashes with JIT when the result for an empty array is modified).
+Fixed bug GH-25281 (Use-after-free when proc_open() pipe is closed from its user filter).
+Fixed bug GH-25693 (Use-after-free of the last response headers in a stream wrapper closed at shutdown).
+BZ2:
+Fixed a crash when opening a compress.bzip2:// stream for writing fails.
+Fixed bug GH-25903 (bzip2.decompress write filter writes past its input buffer after a data error).
+CLI:
+Fixed built-in server rejecting long request paths, or paths received in several pieces, as malformed.
+Curl:
+Fixed curl_reset() retaining CURLOPT_PRIVATE after reset.
+DBA:
+Fixed dba_close() not closing a database opened with dba_popen().
+Fixed bug GH-24640 (tcadb handler allows injecting Tokyo Cabinet parameters via "#" in the path).
+DOM:
+Fixed bug GH-25306 (Assertion status == LXB_STATUS_OK in dom_parse_selector when lexbor allocation fails).
+Fixed crash when registerNodeClass() is given a class with a constant expression that cannot be evaluated; registerNodeClass() now throws the evaluation Error instead.
+Fixed a crash and a use-after-free in key() of an attribute or DTD named node map iterator that has no current item.
+Fixed use-after-free in getElementById() after a removed ID attribute is freed.
+Fixed bug GH-25750 (adoptNode() accepts DTD declaration nodes, which can crash at document teardown).
+Enchant:
+Fixed bug GH-25766 (enchant_dict_suggest() crashes with JIT when the result for a word without suggestions is modified).
+FFI:
+Fixed bug GH-25558 (struct with an enum field passed by value is described to libffi with a void element).
+Fixed FFI::string(), FFI::memcpy(), FFI::memcmp() and FFI::memset() reading or writing out of bounds for a negative size.
+Fileinfo:
+Fixed bug GH-25051 (TrueType fonts detected as application/octet-stream since libmagic 5.48).
+Fixed incorrect MIME type detection for HWPX files.
+Filter:
+Fixed stack overflow in filter_var() and filter_var_array() with deeply nested arrays.
+Gettext:
+Fixed bug GH-25584 (JIT frees the string returned by gettext(), dgettext() or dcgettext() while it is still in use).
+Hash:
+Fixed hash() and hash_file() hanging on invalid xxh3/xxh128 options.
+Iconv:
+Fixed iconv_mime_encode() failing with an integer overflow error for a negative line-length.
+Intl:
+Fixed NumberFormatter::getSymbol(), setSymbol(), getAttribute() and setAttribute() accepting out-of-range values that truncate to a valid one.
+Fixed Locale::lookup() ignoring the default locale when the language tag list is empty.
+Fixed IntlCalendar::setTime() accepting non-finite timestamps.
+Fixed MessageFormatter::setPattern() losing the previous pattern when the new pattern is invalid.
+Fixed a crash when Intl formatters receive an uninitialized DateTime subclass (GH-25878).
+JSON:
+Fixed json_decode() and json_validate() error messages.
+MBString:
+Fixed stack overflow in mb_check_encoding() and mb_convert_encoding() with deeply nested arrays.
+Fixed the JIT freeing the string returned by mb_encode_mimeheader() or mb_output_handler() while it is still in use.
+Fixed bug GH-25737 (mb_send_mail() ignores $additional_params).
+Fixed ISO-2022-JP-2004 output omitting the plane designation when switching between JIS X 0213 plane 1 and plane 2.
+Fixed ISO-2022-JP-2004 output dropping a trailing combining base character after switching to JIS X 0213 plane 1.
+Fixed integer overflow in the string count of mb_convert_variables() leading to a heap out-of-bounds write.
+MySQLi:
+Fixed bug GH-25779 (mysqli_fetch_object() crashes with JIT when the constructor keeps a reference and the result is discarded).
+Opcache:
+Fixed bug GH-22216 (spurious opcache.memory_consumption warning on each new ZTS thread; the directive is also reported as 0 in worker threads).
+Fixed bug GH-25165 (Tracing JIT loops forever once opcache.jit_buffer_size is exhausted while compiling side traces).
+Fixed bug GH-25164 (Function JIT loop calling a user function runs once or never terminates).
+Fixed memory leak in JIT ASSIGN_DIM when the assignment fails.
+Fixed bug GH-16396 (Failed to invoke user error handler during index conversion in JIT).
+Fixed bug GH-24801 (JIT: SIGFPE in ir_fold MUL_OV constant folding).
+Fixed bug GH-25037 (Function JIT ENTRY live var assertion).
+Fixed bug GH-25195 (smm_shared_globals left dangling without an SHM backend).
+Fixed bug GH-25269 (JIT: misaligned zval passed to ZEND_ADD_ARRAY_ELEMENT handler).
+Fixed bug GH-25253 (JIT reads parent of an unlinked class).
+Fixed JIT ignoring leading-numeric string offsets in isset(), empty() and ??.
+Fixed use-after-free in JIT when the error handler releases a string while an "Undefined variable" warning is raised for its offset in ?? or nested isset()/empty().
+Fixed bug GH-8739 (OPcache restart corrupts SHM in threaded SAPIs).
+Fixed opcache.enable_file_override lookups racing with OPcache restarts (pavimus)
+Fixed incorrect constant propagation when unpacking into partially known arrays.
+Fixed function JIT ASSIGN_DIM reporting an undefined value or key out of order, or when the VM does not, on non-array containers.
+Fixed bug GH-25449 (Element of a by-reference function result passed as an argument arrives as null).
+Fixed tracing JIT taking the wrong branch after a VM interrupt.
+Fix JIT register allocation for ASSIGN to traced reference.
+Fixed a double free when a destructor throws while freeing a temporary whose result the optimizer discarded.
+Fixed bug GH-25756 (OPcache: "Invalid opcode 62/4/0" when assigning a reference in a return).
+Fixed GHSA-846w-7xwm-8x7c (OPcache shared cache type confusion can crash PHP workers). (CVE-2026-150690)
+Fixed GHSA-72xx-jh52-448m (JIT memory corruption after a process is terminated during a compilation). (CVE-2026-150691)
+Fixed bug GH-25744 (Optimizer folds $float + 0.0 to a copy, giving wrong result for -0.0).
+OpenSSL:
+Fixed bug GH-25172 (TLS session reuse shares request-lifetime callback structures with persistent streams).
+Fixed an exception thrown by the session_get_cb stream context callback being replaced with a TypeError.
+Fixed use-after-free when a stream is closed by the callback for `early_data_cb`, `psk_client_cb`, `psk_server_cb`, `session_get_cb`, or `session_new_cb`.
+Fixed bug GH-20920 (LibreSSL build regression with PHP 8.5).
+Fixed SNI_server_certs being ignored on a server stream that reuses the SSL context of a session stream.
+PDO:
+Fixed bug GH-25650 (PDO::query() reports the wrong argument numbers for FETCH_CLASS constructor arguments).
+PDO_DBLIB:
+Fixed a crash on persistent connections after an error raised through PDO::exec().
+PCRE:
+Fixed \C being allowed in patterns enabling UTF mode with (*UTF) instead of the u modifier.
+PDO_MYSQL:
+Fixed a crash when executing a prepared statement again after a failed execute() with libmysqlclient.
+PDO_SQLite:
+Fixed bug GH-25588 (Use-after-free of a string parameter omitted on a later execute() or rebound while fetching).
+Phar:
+Fixed Phar file stats using the string header instead of the entry filename to compute the inode number.
+Fixed bug GH-25528 (Phar::setSignatureAlgorithm(): OpenSSL signing reads a freed private key).
+POSIX:
+Fixed bug GH-25530 (posix_get_last_error() returns an error from a previous request).
+Fixed posix_access() returning false for an empty filename instead of throwing a ValueError (GH-25589).
+Readline:
+Fixed incorrect handling of non-ASCII pending_input bytes in readline_info(), which could cause readline() to return false prematurely.
+Reflection:
+Fixed bug GH-25266 (Misaligned read in ReflectionProperty::isReadable()).
+Fix trampoline leak when object construction fails for lazy object.
+Fix ReflectionProperty::isReadable() not working for indirect slots.
+Fixed ReflectionMethod::getClosure() returning a closure for abstract methods, which crashed when called for the ones of internal classes.
+Don't call destructor when constructor is not public in newInstance(Args)().
+SimpleXML:
+Fixed a crash with opcache when simplexml_load_string(), simplexml_load_file() or simplexml_import_dom() is given a class whose property defaults use constants. A class with an undefined constant now throws an Error instead of returning an object with unresolved values.
+Fixed a memory leak when a SimpleXMLElement forms a reference cycle through a missing element.
+SNMP:
+Fixed bug GH-25858 (snmp_init_mib() crashes when $mibdirs is omitted or null).
+Sockets:
+Fixed bug GH-25530 (socket_last_error() without a socket returns an error from a previous request).
+Fixed host names being truncated at NUL bytes in socket_addrinfo_lookup(), socket_bind(), socket_connect(), socket_sendto() and socket_sendmsg().
+Sodium:
+Fixed sodium_add() and sodium_increment() retaining stale string hashes and UTF-8 validity flags.
+SQLite:
+Fixed bug GH-25809 (SQLite3::backup() returns true when the backup fails).
+Streams:
+Fixed in-place URL decoding of interned strings in the HTTP and FTP wrappers.
+Fixed bug GH-22063 (Stream filter chain UAF on self-removal during callback).
+Fixed leaks and data loss when user filter leaves buckets on input brigade.
+Fixed use-after-free of the previous request's default stream context when a stream error is raised during request startup, such as when a POST body cannot be buffered to a temporary file.
+Fixed bug GH-24175 (Use-after-free when pclose() closes a stream from its user filter).
+Fixed bug GH-15701 (Build failure: incompatible funopen() seeker pointer type on 32-bit platforms).
+Fixed stream_context_create() and stream_context_set_params() rejecting an options array passed by reference in the context parameters.
+Fixed bug GH-25860 (stream_copy_to_stream() socket timeout overflow).
+Sysvmsg:
+Fixed msg_receive() not unwrapping top-level references from unserialized values.
+Sysvshm:
+Fixed shm_get_var() not unwrapping top-level references from unserialized values.
+XMLWriter:
+Report the right argument number for an invalid name in method calls.
+XSL:
+Fixed a crash in XSLTProcessor::transformToDoc() when the return class cannot be instantiated.
+Zip:
+Fixed bug GH-25360 (ZipArchive assertion when an error handler throws on implicit close at shutdown).
+Zlib:
+Fixed a file descriptor leak when opening a compress.zlib:// stream fails.
 Version 8.6.0
 19 Nov 2026
 Core:
@@ -188,213 +398,3 @@ COM:
 Fixed bug GH-25008 (com_event_sink() and com_print_typeinfo() crash resolving an event source with no loaded typelib).
 Curl:
 Fix use-after-free of CURLOPT_STDERR stream on cloned curl handle.
-Fix UAF on clone due to callback data pointer mismatch.
-Set content length using CURLOPT_POSTFIELDSIZE_LARGE instead of CURLOPT_POSTFIELDSIZE. This makes it possible to post strings larger than 2GB on some platforms, e.g. Windows.
-Improved cURL option validation errors to include the option name.
-Raise a value error when the callback registered with CURLOPT_READFUNCTION returns an unexpected long.
-Fix bug GH-16513 (curl: exceptions in callbacks do not abort the request).
-Added CURLOPT_SEEKFUNCTION and the CURL_SEEKFUNC_OK, CURL_SEEKFUNC_FAIL and CURL_SEEKFUNC_CANTSEEK constants, letting libcurl rewind a streamed request body to resend it on a redirect, multi-pass authentication or a retried reused connection.
-Add support for CURLINFO_SIZE_DELIVERED (libcurl >= 8.20.0).
-Date:
-Update timelib to 2026.03 (Derick)
-Fixed bug GH-20503 (Assertion failure with ext/date DateInterval property hash construction).
-Fixed bug GH-24350 (MINIT reads a stale external tz database after an in-process module restart).
-Added Time\Duration.
-Fixed bug GH-11368 (idate() doesn't work for the year -1).
-Fixed GHSA-gr4f-wgx5-jpfv (Timezone cache use-after-free can lead to remote code execution). (CVE-2026-129496)
-DBA:
-Fixed bug GH-24641 (ndbm backend never checks dbm_open() return value, NULL deref on first use after a failed open).
-DOM:
-Fixed a use-after-free when reflected attribute setters replace an attribute whose child still has a live wrapper.
-Fix error paths in dom_xml_serializing_a_document_node().
-Fixed reference cycles through DOMXPath and XSLTProcessor php:function callback arguments and return values not being collectable.
-Fixed a typo in the DOMException message for INUSE_ATTRIBUTE_ERR.
-Fixed bug GH-22624 (use-after-free via DOMNameSpaceNode after DOMDocument::xinclude()).
-Fixed Dom\DtdNamedNodeMap integer dimension access so negative indexes return NULL and indexes outside the int range throw ValueError instead of returning the first entity or notation.
-Fixed bug GH-22623 (use after free with namespace nodes from XSLTProcessor::registerFunctions())/ (David Carlier)
-Fixed bug GH-22554 (use-after-free with XPath callback returning a node from a foreign document).
-Removed LIBXML_XINCLUDE from valid options for XMLDocument, as it was a no-op.
-Readonly DOM properties are now declared with asymmetric visibility (public private(set)). ReflectionProperty::isWritable() reports them correctly, and external writes raise "Cannot modify private(set) property" instead of the previous readonly modification error.
-Fixed Dom\Notation nodes missing tree connection, so that ownerDocument, parentNode, isConnected and baseURI now return correct values, and textContent returns NULL per the DOM specification.
-Fixed GHSA-x8r7-mg3g-74hg (Double free during DOM XML serialization). (CVE-2026-129501)
-Embed:
-Made php-cli functionality available in embed builds.
-Exif:
-Added support for reading EXIF metadata from WebP images (GH-19904).
-FFI:
-Fixed bug GH-24582 (Memory leaks in ext/ffi parser when finalize_type() bails out).
-Fileinfo:
-Fixed bug GH-24289 (finfo::file() reports the wrong argument number for an invalid $filename).
-Upgrade to file 5.48.
-Fixed bug GH-20679 (finfo_file() doesn't work on remote resources).
-Fixed bug #66095 (Hide libmagic dynamic symbols).
-FPM:
-Fixed crash and stack memory disclosure in the worker output logging with a pool name longer than the message prefix buffer or log_limit.
-Fixed GHSA-jm4m-qfqx-967m (PHP-FPM epoll use-after-free can lead to local privilege escalation). (CVE-2026-129291)
-Fixed memory leaks of the _GET string on the status page error and HEAD request paths.
-Fixed use-after-free of the scoreboard copy when logging invalid status values.
-Fixed null pointer dereference in fpm_get_status() when the scoreboard copy fails.
-Fixed bug GH-24229 (fcgi_close() passes shutdown() a literal 1, which is SHUT_RD in WASI).
-Fixed GHSA-qc49-hpvq-g2w6 (PHP-FPM request smuggling through an unread HTTP request body). (CVE-2026-129289)
-Fixed GHSA-3mg3-cr28-46gc (PHP-FPM status endpoint XSS via unescaped user and script fields). (CVE-2026-129292)
-FTP:
-Fix double free in ext/ftp data_accept() on accept failure.
-GD:
-Fixed imagetruecolortopalette() error message.
-Fixed imageaffinematrixget() to enforce the documented array|float type for the $options parameter.
-imagesetstyle()/imagefilter()/imagecrop() check array argument entries types.
-GMP:
-Added optional $definitely_prime output parameter to gmp_prevprime().
-Added gmp_powm_sec().
-Added gmp_prevprime().
-Fixed GMP power and shift operators to reject GMP right operands outside the unsigned long range instead of silently truncating them.
-Fixed GMP integer string parsing to reject strings containing NUL bytes instead of silently truncating them.
-Fixed GMP error messages that referenced outdated parameter names.
-Fixed bug GH-22549 (Assertion failure / UB on a compound GMP power or shift assignment with a negative exponent).
-gmp_fact() reject values larger than unsigned long.
-gmp_pow/binomial/root/rootrem and shift/pow operators reject values larger than unsigned long.
-GMP exponentiation and shift operators now emit a deprecation warning when converting a float right operand to int loses precision.
-Hash:
-Fix GOST and Snefru digests of 512 MiB or more.
-Fixed hash_file() reporting argument #1 ($algo) instead of argument #2 ($filename) when the filename contains null bytes.
-Upgrade xxHash to 0.8.2.
-Intl:
-Fixed IntlDateFormatter parse functions truncating an $offset below INT_MIN.
-Fixed Collator::sortWithSortKeys() allocating fixed 2MiB buffers regardless of array size.
-Fixed Spoofchecker methods not recording the ICU error code when an ICU call fails.
-Fixed idn_to_ascii() and idn_to_utf8() reporting argument #2 ($flags) instead of argument #3 ($variant) for an invalid IDNA variant, and the domain length error message printing a literal "d" instead of the limit.
-Added static methods IntlDatePatternGenerator::getSkeleton() and IntlDatePatternGenerator::getBaseSkeleton().
-Fixed Collator::sort(), collator_sort(), Collator::asort(), and collator_asort() to report UTF-8/UTF-16 conversion errors through the intl error handler instead of emitting a warning and continuing with an empty string.
-Implemented GH-20255 (Add a predefined calendar constant in IntlDateFormatter for the proleptic gregorian calendar).
-Added SpoofChecker::areBidiConfusable().
-Added SpoofChecker::getBidiSkeleton().
-Added SpoofChecker::getSkeleton().
-Fixed grammatical issues in Normalizer invalid form and IntlCalendar time zone offset error messages.
-Removed the dependency on the ICU IO library.
-Fixed NumberFormatter::parse() and NumberFormatter::parseCurrency() to reject offset values outside the 32-bit range instead of silently truncating them.
-IntlDateFormatter::parse()/datefmt_parse() and IntlDateFormatter::localtime()/datefmt_localtime() now raise TypeError when the offset argument is not of type int.
-Fixed malformed ResourceBundle::get() error message when fallback is disabled.
-Added Locale::getDisplayKeyword() and Locale::getDisplayKeywordValue(), with the alias of locale_get_display_keyword() and locale_get_display_keyword_value() respectively.
-Added IntlNumberRangeFormatter class to format an interval of two numbers with a given skeleton, locale, collapse type and identity fallback.
-Added grapheme_strrev (Yuya Hamada)
-Passing a non-stringable object as a time zone to Intl time zone argument handling now raises TypeError instead of Error.
-IntlBreakIterator::getLocale() now raises ValueError for invalid locale types.
-Fixed MessageFormatter::parse() and parseMessage() returning PHP_INT_MIN as float rather than int on 64-bit platforms.
-Fixed UConverter::transcode() silently truncating from_subst and to_subst option lengths greater than 127 bytes.
-Fixed IntlIterator::current() to return NULL instead of an undefined value when the iterator is not positioned on a valid element.
-IO:
-Added new polling API.
-JSON:
-Fixed json_encode() leaving the recursion guard set on objects with hooked properties after running out of memory while escaping a property name.
-Fixed json_encode() silently narrowing $depth values outside the int range, which wrapped to an unrelated depth.
-Fixed json_encode() continuing to encode after an array or object key failed to encode.
-Report unterminated JSON strings as syntax errors.
-Improve performance error position tracking during JSON decoding.
-Enriched JSON last error / exception message with error location.
-LDAP:
-Fix crash in ldap_exop_sync() when $response_data is omitted.
-MBString:
-Fixed negative mbstring.regex_stack_limit and mbstring.regex_retry_limit on 32bit platforms.
-Fixed bug GH-23958 (truncated encoding names resolving to full names).
-Fixed out-of-bounds read in php_mb_rfc1867_getword() on a multibyte lead byte at the end of a multipart field name.
-Updated Unicode data tables to Unicode 18.0 (Yuya Hamada)
-Passing objects to mb_convert_variables() is now deprecated.
-ini_set() with mbstring.detect_order changes the order of mb_detect_order as intended, since mbstring.detect_order is an INI_ALL setting.
-Added GB18030-2022 to default encoding list for zh-CN.
-mbregex has been deprecated.
-MySQLi:
-The mysqli_get_charset() function and mysqli::get_charset() method are now deprecated.
-The mysqli_stmt_init() function and mysqli::stmt_init() method are now deprecated.
-Instantiation of mysqli_stmt without providing the $query parameter is now deprecated.
-Added mysqli_quote_string() and mysqli::quote_string().
-MySQLnd:
-Fixed bug GH-24609 (OK packets without an info message rejected on x32 builds).
-Fixed bug GH-24293 (Segfault on connect with an empty password to a MariaDB PAM account).
-ODBC:
-Fixed bug GH-25036 (odbc_prepare() corrupts the heap when the driver cannot describe a parameter).
-odbc_error() and odbc_errormsg() now also report SQLColAttribute failures.
-Opcache:
-Fixed bug GH-24397 (Assertion failure when dumping JIT IR).
-Fixed tracing JIT returning a wrapped integer instead of a float on integer overflow after an integer was compared with a float or numeric-string literal.
-Fixed use-after-free in JIT ASSIGN_DIM_OP when concatenating into an empty array element.
-Fixed bug GH-24396 (Assertion failure in zend_jit_def_reg() "reg forwarding" with chained Pi nodes).
-Fixed JIT treating an array as packed after a string key write turned it into a hash.
-Fixed bug GH-24436 (Tracing JIT: keep the SEND_VAL type guard after assigning to a reference).
-Fixed bug GH-24745 (File cache loses attributes on constants on 32-bit builds).
-Fixed bug GH-17733 (System entropy does not take into account function order, resulting in wrong functions possibly called in different configurations).
-Fixed bug GH-24438 (Preserve indirect types in JIT side traces).
-Fixed bug GH-24577 (CE-cache flag on interned class name visible before map_ptr offset).
-Fixed tracing JIT losing register-allocated CVs when an interrupt is handled at the end of a loop trace.
-Fixed bug GH-24675 (function with >~1.7 MB of machine code corrupts JIT buffer accounting).
-Call orig_post_shutdown_cb().
-Fixed JIT segfault on switch over a string reference holding a non-string value.
-Fixed AArch64 JIT encoding of invalid logical immediates.
-Fixed JIT crashes when handling a VM interrupt with a stale saved opline in the tailcall VM.
-Fixed function JIT misinterpreting VM-enter results after an interrupt callback in the CALL and TAILCALL VMs.
-Fixed unsound shift_left_overflows range when shift wraps.
-Fixed bug GH-23572 (Tracing JIT calls the wrong method for self::/parent:: static calls in trait methods shared by several classes).
-Fix block pass dropping ZEND_FAST_CALL OP2 definition.
-Fixed bug GH-23626 (orphaned temporaries cause leaks and assertions).
-Fix preloaded functions JIT-compiled on load being overwritten after restart.
-Fix opcache.interned_strings_buffer being 0 in threads started later (ZTS).
-Fixed potential infinite recursion/hang (HYBRID/TAILCALL respectively) when zend_interrupt_function resets EG(vm_interrupt).
-Fix JIT losing the called scope of self::/parent:: calls in included files.
-Fixed preloaded functions not JIT-compiled again after OPcache restart.
-Fixed bug GH-24988 (Incorrect opcode range check causes bugs with exceptions in function JIT).
-Fix opcache phar check.
-Fixed bug GH-17626 (JIT corrupts an opline handler when blacklisting a root trace at the opcache.jit_max_root_traces limit, causing spurious "Too few arguments" errors and crashes).
-Fix type inference of ADD_ARRAY_UNPACK with integer keys.
-Fix too wide type inference for ASSIGN_DIM_OP.
-Fix OSS-Fuzz #568005340 (FETCH_DIM_FUNC_ARG partial conversion).
-Fix exception checks due to NAN warnings and object empty()'s.
-Fixed bug GH-24270 (JIT loses the called scope of self:: and parent:: calls in closures).
-Fixed bug GH-24337 (JIT: segfault when decrementing a non-numeric string property).
-Fixed bug GH-24185 (Windows ZTS: random access violations with OPcache JIT in multi-process setups).
-Fix SIGFPE on LONG_MIN % -1 with a constant divisor.
-Fixed bug GH-24388 (Tracing JIT: segfault when a trace runs out of side exits).
-Fixed bug GH-24391 (JIT switch on constant null takes default instead of case 0).
-Fixed bug GH-24206 (Tracing JIT loses loop-carried CV when its loop PHI is reloaded from memory).
-Fixed bug GH-24386 (JIT: register operand must be loaded before the typed reference check).
-Fixed bug GH-24437 (JIT: Fix OP_DATA read from an unwritten slot in zend_jit_assign_dim_op()).
-Fixed bug GH-24398 (JIT: minimal JIT segfault when a hooked property is passed to a run-time-resolved function).
-Fixed bug GH-24389 (Tracing JIT: type guard on entry of an inlined call exits with an uninitialized opline).
-Re-enable JIT for ZTS builds on Apple Silicon.
-Fixed bug GH-20051 (apache2 shutdowns when restart is requested during preloading).
-OpenSSL:
-Fixed build with OpenSSL 4.1.
-Fixed bug GH-24784 (openssl_pkcs7_read() and openssl_cms_read() overwrite certificates with CRLs).
-Added $salt_length parameter to openssl_sign() and openssl_verify() with new OPENSSL_RSA_PSS_SALTLEN_* constants.
-Added AES-SIV support.
-Implemented GH-20310 (No critical extension indication in openssl_x509_parse() output).
-Added TLS session resumption support for streams with new context options and Openssl\Session class.
-Added TLS external PSK support for streams with new context options and Openssl\Psk class.
-Added TLS 1.3 early data (0-RTT) support for streams with new context options early_data, max_early_data and early_data_cb.
-Added stream crypto status for exposing OpenSSL WANT_READ / WANT_WRITE.
-PCNTL:
-Fixed the declared signature of pcntl_signal(), whose $restart_syscalls argument accepts null and defaults to it.
-pcntl_exec() now throws a ValueError if the $args array is not a list array.
-PDO:
-Fixed invalid ATTR_ORACLE_NULLS values being accepted and truncated.
-Fixed a duplicate warning when ATTR_STATEMENT_CLASS is rejected on a persistent connection.
-Fixed constructor option errors naming argument #3 ($password) instead of argument #4 ($options).
-Fixed pdo_raise_impl_error() emitting a warning under ERRMODE_SILENT.
-PDO_DBLIB:
-Added dblib_handle_check_liveness handler.
-PDO_Firebird:
-Fixed bug GH-25006 (getColumnMeta() reads out of bounds for an out-of-range column index).
-PDO_PGSQL:
-Fixed bug GH-24461 (DISCARD ALL on persistent connection cleanup drops PgBouncer's prepared statements).
-Fixed a use-after-free when a persistent connection receives a notice after the request that called Pdo\Pgsql::setNoticeCallback() has ended.
-Fixed crash when a persistent connection fails.
-Added Pdo\Pgsql::ATTR_CHUNK_SIZE to fetch a result set in chunks of the given number of rows.
-Clear session-local state disconnect-equivalent processing.
-PDO_SQLite:
-Fixed bug GH-24990 (Statement unusable after a failed execute()).
-PGSQL:
-Fixed the pg_insert(), pg_update() and pg_delete() flag error messages, which did not name the set of flags actually accepted.
-Fixed the class name casing of pg_close_stmt()'s connection parameter.
-Enabled 64 bits support for pg_lo_truncate()/pg_lo_tell() if the server supports it.
-pg_fetch_object() now surfaces non-instantiable class errors before fetching, resolves the constructor via the get_constructor handler, and reports the empty-constructor ValueError on the $constructor_args argument.
-Phar:
-Fixed bug GH-25093 (Phar::webPhar() redirect reads past the request URI).
-Fixed bug GH-25089 (Heap buffer over-read via crafted alias size in zip-based phar).
