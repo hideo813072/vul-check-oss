@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:28:16Z",
+ "generated_at": "2026-12-17T21:08:55Z",
  "products": [
   {
    "id": "php",
@@ -9,9 +9,17 @@
      "id": "php-releases",
      "title": "リリース一覧 (JSON)",
      "url": "https://www.php.net/releases/?json",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-11-19T15:49:58Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "{\"key\": \"8\", \"value\": {\"announcement\": true, \"date\": \"17 Dec 2026\", \"source\": [{\"date\": \"17 Dec 2026\", \"filename\": \"php-8.6.1.tar.gz\", \"name\": \"PHP 8.6.1 (tar.gz)\", \"sha256\": \"32684d9c10e9a412d7eec42697010f08eeef7fa225f28fef20fda95740c24018\"}, {\"date\": \"17 Dec 2026\", \"filename\": \"php-8.6.1.tar.bz2\", \"name\": \"PHP 8.6.1 (tar.bz2)\", \"sha256\": \"852d0ef985a1aec95c89c68be9c1a09f7c0d1f87f1305984c0441d3a098b2808\"}, {\"date\": \"17 Dec 2026\", \"filename\": \"php-8.6.1.tar.xz\", \"name\": \"PHP 8.6.1 (tar.xz)\", \"sha256\": \"0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd\"}], \"supported_versions\": [\"8.2\", \"8.3\", \"8.4\", \"8.5\", \"8.6\"], \"tags\": [\"security\"], \"version\": \"8.6.1\"}}"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-11-19T15:49:58Z",
        "added": [
@@ -31,7 +39,7 @@
      "id": "php-changelog8",
      "title": "ChangeLog 8.x",
      "url": "https://www.php.net/ChangeLog-8.php",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
       {
@@ -168,9 +176,17 @@
      "id": "php-supported",
      "title": "サポート状況",
      "url": "https://www.php.net/supported-versions.php",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-17T09:38:45Z",
        "added": [
@@ -255,16 +271,6 @@
        ],
        "added_total": 3,
        "removed_total": 3
-      },
-      {
-       "at": "2026-12-11T20:44:12Z",
-       "added": [
-        "in 19 days",
-        "in 19 days",
-        "22 days ago"
-       ],
-       "added_total": 3,
-       "removed_total": 3
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -283,7 +289,7 @@
      "id": "httpd-vuln24",
      "title": "脆弱性情報 (2.4)",
      "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -344,7 +350,7 @@
      "id": "httpd-download",
      "title": "ダウンロードページ",
      "url": "https://httpd.apache.org/download.cgi",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -377,7 +383,7 @@
      "id": "httpd-dist",
      "title": "配布ディレクトリ",
      "url": "https://downloads.apache.org/httpd/",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-09T20:40:43Z",
      "changes": [
       {
@@ -417,7 +423,7 @@
      "id": "tomcat-sec11",
      "title": "セキュリティ情報 (11.x)",
      "url": "https://tomcat.apache.org/security-11.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -525,7 +531,7 @@
      "id": "tomcat-sec10",
      "title": "セキュリティ情報 (10.1.x)",
      "url": "https://tomcat.apache.org/security-10.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -633,7 +639,7 @@
      "id": "tomcat-sec9",
      "title": "セキュリティ情報 (9.x)",
      "url": "https://tomcat.apache.org/security-9.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-16T01:03:20Z",
      "changes": [
       {
@@ -741,9 +747,19 @@
      "id": "tomcat-dl11",
      "title": "ダウンロード (11.x)",
      "url": "https://tomcat.apache.org/download-11.cgi",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "End of support",
+        "It is recommended to check the latest end",
+        "of support information before you download."
+       ],
+       "added_total": 3,
+       "removed_total": 0
+      },
       {
        "at": "2026-12-17T16:28:16Z",
        "added": [
@@ -848,29 +864,31 @@
        ],
        "added_total": 34,
        "removed_total": 34
-      },
-      {
-       "at": "2026-11-30T07:59:33Z",
-       "added": [
-        "https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
      "status": "ok",
      "error": null,
-     "lines": 139,
+     "lines": 142,
      "consecutive_errors": 0
     },
     {
      "id": "tomcat-dl10",
      "title": "ダウンロード (10.1.x)",
      "url": "https://tomcat.apache.org/download-10.cgi",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T02:17:20Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "End of support",
+        "It is recommended to check the latest end",
+        "of support information before you download."
+       ],
+       "added_total": 3,
+       "removed_total": 0
+      },
       {
        "at": "2026-12-17T02:17:20Z",
        "added": [
@@ -979,29 +997,32 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-30T00:00:24Z",
-       "added": [
-        "https://dlcdn.apache.org/https://downloads.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
      "status": "ok",
      "error": null,
-     "lines": 142,
+     "lines": 145,
      "consecutive_errors": 0
     },
     {
      "id": "tomcat-dl9",
      "title": "ダウンロード (9.x)",
      "url": "https://tomcat.apache.org/download-90.cgi",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T09:38:45Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)",
+        "End of support",
+        "It is recommended to check the latest end",
+        "of support information before you download."
+       ],
+       "added_total": 4,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-17T09:38:45Z",
        "added": [
@@ -1109,20 +1130,12 @@
        ],
        "added_total": 1,
        "removed_total": 1
-      },
-      {
-       "at": "2026-11-27T08:12:58Z",
-       "added": [
-        "https://dlcdn.apache.org/https://downloads.apache.org/ (backup)"
-       ],
-       "added_total": 1,
-       "removed_total": 1
       }
      ],
      "baseline_at": "2026-11-19T12:29:04Z",
      "status": "ok",
      "error": null,
-     "lines": 134,
+     "lines": 137,
      "consecutive_errors": 0
     }
    ]
@@ -1135,9 +1148,20 @@
      "id": "node-vuln",
      "title": "脆弱性ブログ",
      "url": "https://nodejs.org/en/blog/vulnerability",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+        "VulnerabilitiesNode.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+        "Dec 17, 2026",
+        "v26.15.1Latest LTSv27.0.0-alpha.0.4.0Latest Alpha"
+       ],
+       "added_total": 4,
+       "removed_total": 6
+      },
       {
        "at": "2026-12-17T16:28:16Z",
        "added": [
@@ -1201,9 +1225,17 @@
      "id": "node-dist",
      "title": "リリース一覧 (dist/index.json)",
      "url": "https://nodejs.org/dist/index.json",
-     "last_checked": "2026-12-17T16:28:16Z",
-     "last_changed": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
+     "last_changed": "2026-12-17T21:08:55Z",
      "changes": [
+      {
+       "at": "2026-12-17T21:08:55Z",
+       "added": [
+        "{\"date\": \"2026-12-17\", \"lts\": false, \"security\": false, \"version\": \"v27.0.0-alpha.0.4.0\"}"
+       ],
+       "added_total": 1,
+       "removed_total": 1
+      },
       {
        "at": "2026-12-17T16:28:16Z",
        "added": [
@@ -1261,7 +1293,7 @@
      "id": "openssl-vuln",
      "title": "脆弱性一覧",
      "url": "https://openssl-library.org/news/vulnerabilities/",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -1369,7 +1401,7 @@
      "id": "openssl-news",
      "title": "ニュース",
      "url": "https://openssl-library.org/news/",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",
@@ -1382,7 +1414,7 @@
      "id": "openssl-source",
      "title": "ソース/リリース",
      "url": "https://openssl-library.org/source/",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-02T08:52:13Z",
      "changes": [
       {
@@ -1427,7 +1459,7 @@
      "id": "openssh-security",
      "title": "セキュリティ情報",
      "url": "https://www.openssh.com/security.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": "2026-12-17T16:28:16Z",
      "changes": [
       {
@@ -1449,7 +1481,7 @@
      "id": "openssh-release",
      "title": "リリースノート",
      "url": "https://www.openssh.com/releasenotes.html",
-     "last_checked": "2026-12-17T16:28:16Z",
+     "last_checked": "2026-12-17T21:08:55Z",
      "last_changed": null,
      "changes": [],
      "baseline_at": "2026-11-19T12:29:04Z",

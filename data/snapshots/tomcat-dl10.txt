@@ -91,6 +91,9 @@ mirrors (at the end of the mirrors list) that should be
 available.
 Other mirrors:
 https://dlcdn.apache.org/https://dlcdn.apache.org/ (backup)
+End of support
+It is recommended to check the latest end
+of support information before you download.
 10.1.63
 Please see the
 README

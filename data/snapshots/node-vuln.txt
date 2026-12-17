@@ -7,6 +7,11 @@ The latest Node.js news, migration guides and events summaries
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
 CategoriesVulnerabilities
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
+Node.js 26.15.1 fixes a critical vulnerability in JSON.parse
+VulnerabilitiesNode.js 26.15.1 fixes a critical vulnerability in JSON.parse
+TNJP
+The Node.js Project
+Dec 17, 2026
 Wednesday, December 9, 2026 Security Releases
 VulnerabilitiesWednesday, December 9, 2026 Security Releases
 TNJP
@@ -32,11 +37,6 @@ VulnerabilitiesThursday, June 18, 2026 Security Releases
 TNJP
 The Node.js Project
 Jun 18, 2026
-Developing a minimally HashDoS resistant, yet quickly reversible integer hash for V8
-VulnerabilitiesDeveloping a minimally HashDoS resistant, yet quickly reversible integer hash for V8
-JC
-Joyee Cheung
-Mar 24, 2026
 Previous
 1
 2
@@ -46,5 +46,5 @@ Previous
 ...
 14
 Next
-v26.15.1Latest LTSv27.0.0-alpha.0.3.0Latest Alpha
+v26.15.1Latest LTSv27.0.0-alpha.0.4.0Latest Alpha
 OpenJS FoundationAI Coding Assistants PolicyBylawsCode of ConductCookie PolicyPrivacy PolicySecurity PolicyTerms of UseTrademark ListTrademark Policy
