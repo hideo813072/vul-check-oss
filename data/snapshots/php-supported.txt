@@ -121,7 +121,7 @@ Notes
 31 Dec 2024
 1 year, 11 months ago
 31 Dec 2026
-in 10 days
+in 9 days
 Migration guide for PHP 8.2
 8.3
 23 Nov 2023
@@ -133,9 +133,9 @@ in 1 year
 Migration guide for PHP 8.3
 8.4
 21 Nov 2024
-2 years ago
+2 years, 1 month ago
 31 Dec 2026
-in 10 days
+in 9 days
 31 Dec 2028
 in 2 years
 Migration guide for PHP 8.4
