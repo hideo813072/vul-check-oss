@@ -73,6 +73,155 @@ Note: All OpenSSL versions before 1.1.1 are out of support and no longer receivi
 Jump to year:
 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002.
 2026
+CVE-2026-120664
+Severity
+Low
+Published at
+22 December 2026
+Title
+Quadratic RFC 3779 Path Validation Cost on Non-Canonical IPAddrBlocks Extensions
+Found by
+Anthropic's OSS Scanner.
+Fix developed by
+Bob Beck
+Affected
+from 4.1.0 before 4.1.2
+from 4.0.0 before 4.0.5
+from 3.5.0 before 3.5.11
+from 3.0.0 before 3.0.25
+from 1.1.1 before 1.1.1zl
+from 1.0.2 before 1.0.2zu
+References
+CVE Record
+OpenSSL Advisory
+4.1.2 git commit
+4.0.5 git commit
+3.5.11 git commit
+Issue summary: Verifying a certificate chain whose leaf carries an invalid
+RFC 3779 IPAddrBlocks extension, one that lists the same address family many
+times, may cause X.509 path validation to perform a disproportionately large
+amount of work if the application’s verify callback accepts verification
+errors.
+Impact summary: An application whose verify callback accepts all
+verification errors, a configuration that is not recommended for production
+use, can be made to spend up to about a minute of CPU time verifying one
+certificate chain of under 100 KiB, causing Denial of Service. The chain is
+rejected in the end.
+CWE: CWE-407: Inefficient Algorithmic Complexity
+Description: RFC 3779 requires an IPAddrBlocks extension to be in canonical
+form, and X509_verify_cert() reports a certificate whose extension is not as
+X509_V_ERR_INVALID_EXTENSION. If the verify callback accepts that error, path
+validation goes on to check the invalid extension against each issuer anyway.
+A leaf that repeats an address family D times makes each of those checks D
+times as expensive, and if the callback also accepts every
+X509_V_ERR_UNNESTED_RESOURCE error, the cost grows with the number of issuers.
+Reaching this requires a certificate carrying such an invalid extension that
+is either signed by a trusted CA, or presented in an untrusted chain that the
+callback also accepts. The latter in practice means a callback that returns 1
+for all errors and leaves the decision until after verification, as shown in
+SSL_CTX_set_verify(3). This configuration is not recommended for production
+use: X509_verify_cert(3) describes a callback that waives every error as
+almost always wrong outside of diagnostics. In TLS the cost is bounded by the
+certificate list size limit and the verify depth; about a minute assumes the
+default depth of 100. No memory is corrupted or disclosed, and the chain is
+rejected.
+FIPS impact: no
+The affected code is outside the FIPS module boundary.
+CVE-2026-121481
+Severity
+Low
+Published at
+22 December 2026
+Title
+Integer Overflow in EVP_EncodeBlock() with Very Large Input Lengths
+Found by
+Nicky Mouha
+Fix developed by
+Nicky Mouha
+Affected
+from 4.1.0 before 4.1.2
+from 4.0.0 before 4.0.5
+References
+CVE Record
+OpenSSL Advisory
+4.1.2 git commit
+4.0.5 git commit
+Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX
+may overflow the calculation of the encoded output size and write past the end
+of the caller-supplied output buffer.
+Impact summary: No path by which an attacker can trigger this has been
+identified. An application that passes an input length near INT_MAX to
+EVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting
+its own memory, but it must itself supply such a length.
+CWE: CWE-190: Integer Overflow or Wraparound
+Description: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied
+length into an output buffer that the caller allocates. The caller is expected
+to reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the
+arithmetic that computes the encoded length overflows a signed integer, so the
+function writes more data than the documented output size. The result is a
+heap buffer overflow in the calling process.
+Reaching this requires an application to pass an input length near INT_MAX to
+EVP_EncodeBlock(). OpenSSL’s TLS, QUIC and CMS implementations never encode
+buffers of that size, and the command line tools cannot practically be made to
+do so: the limits on reading a proxy password from a file and on bignum sizes
+prevent it. An application that accepts an attacker-controlled length and
+forwards it to EVP_EncodeBlock() without its own bound check is exposed.
+The severity is Low because no attacker-controlled path to the overflow is
+known. The caller must already hold a buffer of about two gigabytes before the
+defect can be reached.
+FIPS impact: no
+The affected code is outside the FIPS module boundary.
+CVE-2026-95690
+Severity
+Low
+Published at
+22 December 2026
+Title
+Excessive Memory Allocation in DTLS Handshake Message Reassembly
+Found by
+Yuqi Qiu (Nankai University AOSP Lab), Xiang Li (Nankai University AOSP Lab) and Joel Sing
+Fix developed by
+Ryan Hooper
+Affected
+from 4.1.0 before 4.1.2
+from 4.0.0 before 4.0.5
+from 3.5.0 before 3.5.11
+from 3.0.0 before 3.0.25
+from 1.1.1 before 1.1.1zl
+from 1.0.2 before 1.0.2zu
+References
+CVE Record
+OpenSSL Advisory
+4.1.2 git commit
+4.0.5 git commit
+3.5.11 git commit
+Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may
+cause OpenSSL to allocate a full message-length reassembly buffer for each
+buffered message, so a small amount of wire data consumes a large amount of
+memory.
+Impact summary: A remote attacker can send a few small crafted DTLS handshake
+fragments to make a DTLS server or client allocate well over a megabyte of
+memory per connection, which may lead to memory exhaustion and Denial of
+Service if many connections are made.
+CWE: CWE-770: Allocation of Resources Without Limits or Throttling
+Description: DTLS handshake messages can arrive out of order and fragmented,
+so OpenSSL buffers fragments of up to ten out-of-sequence messages until
+reassembly is possible. When the first fragment of a new message arrives,
+OpenSSL allocates a buffer sized to the full message length declared in the
+fragment header, plus a reassembly bitmap, instead of storing only the bytes
+actually received. The declared length is capped by the maximum certificate
+list size, 128KB by default, and that cap applies to every handshake message
+type rather than only to Certificate messages.
+Only DTLS endpoints reach this code. TLS, QUIC and applications that do not
+use DTLS are unaffected. An attacker sends fragments that declare a large
+message length but carry almost no data, using up to ten distinct message
+sequence numbers.
+A single connection can then hold roughly 1.4MB of buffers from about 156
+bytes on the wire. Because the number of buffered messages is capped, memory
+exhaustion requires many connections or many peers, which is why the severity
+is Low.
+FIPS impact: no
+The affected code is outside the FIPS module boundary.
 CVE-2026-120665
 Severity
 Moderate
