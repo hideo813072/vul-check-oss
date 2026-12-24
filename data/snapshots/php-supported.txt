@@ -3,7 +3,6 @@ Documentation
 Contributing
 Community
 Search docs
-PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!
 Getting Started
 Introduction
 A simple tutorial
