@@ -1,7 +1,6 @@
 Skip to content
 LearnAboutDownloadBlogDocsContribute
 Start typing...
-⌘ K
 Blog
 The latest Node.js news, migration guides and events summaries
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
