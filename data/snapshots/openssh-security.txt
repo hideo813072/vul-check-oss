@@ -6,6 +6,17 @@ OpenBSD group is famous for. If you wish to report a security issue in
 OpenSSH, please contact the private developers list <openssh@openssh.org>.
 For more information, see the
 OpenBSD security page.
+December 28, 2026
+ssh(1) in OpenSSH versions 7.4 to 10.6 (inclusive).
+Use-after-free in ssh(1) multiplexing proxy mode
+An use-after-free condition existed in the ssh(1) multiplexing
+proxy mode, that could be exploited by a trusted but malicious
+server when this mode was active. Note that multiplexing proxy
+mode is not the default mode for ssh(1) connections, or mulitplexed
+connections and must be explicitly requested via the
+-O proxy flag on the ssh(1) commandline.
+For more information, please refer to the
+release notes.
 April 9, 2025
 sshd(8) in OpenSSH versions 7.4 to 9.9 (inclusive).
 DisableForwarding did not disable X11 or agent forwarding.

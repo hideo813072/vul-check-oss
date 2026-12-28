@@ -1,96 +1,8 @@
 OpenSSH: Release Notes
 OpenSSH
 Release Notes
-OpenSSH 10.6p2 (2026-11-05)
-Portable OpenSSH 10.6p2 was released on 2026-11-05. It will be available
-from the mirrors listed at https://www.openssh.com/.
-OpenSSH is a 100% complete SSH protocol 2.0 implementation and
-includes sftp client and server support.
-Recently the OpenSSH team have received a large number of security
-bug reports, many of which are findings from AI models or made with
-AI assistance. While many AI reports are determined not to have
-security impact when considered in the context of a realistic
-threat model, we very much welcome these reports, especially when
-combined with human triage, analysis, test-cases and particularly
-when accompanied by proposed fixes.
-** We have seen a number of cases where a security bug identified
-** by AI tools is subsequently independently discovered by a
-** different researcher. This suggests that adversaries who do not
-** report bugs to OSS projects are likely to be able to discover
-** these bugs too. Given this, the OpenSSH team will, for now, be
-** making more frequent releases to get bugfixes into users' hands
-** more quickly rather than batching them until the next planned
-** release.
-Once again, we would like to thank the OpenSSH community for their
-continued support of the project, especially those who contributed
-code or patches, reported bugs, tested snapshots or donated to the
-project. More information on donations may be found at:
-https://www.openssh.com/donations.html
-Future deprecation notice
--------------------------
-* scp(1): begin deprecating the -R flag, which is used to perform a
-remote-to-remote copy by executing scp on a remote host. This
-option is a fragile optimisation that is difficult to use because
-it requires credentials on the remote host. It also creates
-security risks if the shell quoting rules on the remote system
-where the copy is performed differ from the client's expectations.
-From OpenSSH 10.6, this option will continue to work but will
-cause a deprecation warning to be emitted to standard error. In
-a future release, the option will be ignored and will leave in
-place the default remote-to-remote copy behaviour (copy via the
-host running scp).
-* sshd(8): support for platforms that do not allow file descriptor
-passing and that also require root privilege for PTY allocation
-will be removed in a future release. Affected platforms are known
-to include SCO OpenServer 5 and QNX 6 but may include other
-similarly old operating systems. This deprecation can be avoided
-if the user community for these platforms is able to assist us in
-building alternatives, such as avoiding the need for root in PTY
-allocation.
-Changes since OpenSSH 10.6p1
-============================
-This release contains a critical security workaround that affects
-Linux systems that use the musl libc and PAM disabled.
-This release also includes a number of bugfixes that had already
-been committed on the portable OpenSSH V_10_6 stable branch.
-Security
-========
-* sshd(8): avoid password authentication bypass that is exploitable
-through sshd(8) that affects some Linux systems when built and run
-with PAM support disabled. We consider the root cause of this bug
-to be outside sshd, but it is exploitable via sshd and can be
-avoided there.
-This bug was reported by Özgün Kültekin of Wakefield
-(wakefield.co)
-Bugfixes
---------
-* sshd(8), ssh(1): enable the post-quantum hybrid signature scheme
-ssh-mldsa44-ed25519 as an allowed CA signature algorithm.
-* ssh(1), sshd(8): fix <1 second CPU spin if ChannelTimeout was in
-use.
-Portability
------------
-* sshd(8): fix compilation on (old) platforms that set SKIP_PRIVDROP
-* ssh(1), sshd(8): fix detection of Azerbaijani locales
-* sshd(8), ssh-agent(1): fix creation of agent sockets on platforms
-without the openat(2) syscall.
-* ssh(1), ssh-add(1), ssh-keygen(1): fix some strange behaviour if
-SIGINT/SIGQUIT was received while reading a passphrase.
-* sshd(8): allow restart_syscall(2) in seccomp sandbox; bz4036
-Checksums:
-==========
-- SHA1 ( [openssh-10.6p2.tar.gz] openssh-10.6p2.tar.gz) = c91a0b7860c80f29db874044af4d1a6f906231d9
-- SHA256 ( [openssh-10.6p2.tar.gz] openssh-10.6p2.tar.gz) = muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=
-Please note that the SHA256 signatures are base64 encoded and not
-hexadecimal (which is the default for most checksum tools). The PGP
-key used to sign the releases is available from the mirror sites:
-[RELEASE_KEY.asc] https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/RELEASE_KEY.asc
-Reporting Bugs:
-===============
-- Please read https://www.openssh.com/report.html
-Security bugs should be reported directly to openssh@openssh.com
-OpenSSH 10.6/10.6p1 (2026-10-06)
-OpenSSH 10.6 was released on 2026-10-06. It is available from the
+OpenSSH 10.7/10.7p1 (2026-12-28)
+OpenSSH 10.7 was released on 2026-12-28. It is available from the
 mirrors listed at https://www.openssh.com/.
 OpenSSH is a 100% complete SSH protocol 2.0 implementation and
 includes sftp client and server support.
@@ -116,17 +28,37 @@ project. More information on donations may be found at:
 https://www.openssh.com/donations.html
 Future deprecation notice
 -------------------------
+* ssh(1), sshd(8): a future release will begin the process of
+removing compression support, beginning with disabling it by
+default in the server. A number of cryptographic vulnerabilities
+have been discovered relating to the way that compression is
+integrated with the SSH protocol and it does not appear that they
+can be reliably fixed. We recommend that applications that use SSH
+as a transport implement their own compression, as this is likely
+to be more effective, be able to use newer compression algorithms
+and will not suffer the security problems caused by the SSH
+protocol's integration of compression.
+* ssh(1), sshd(8): future releases of OpenSSH will begin to more
+aggressively disable classical (i.e. not post-quantum) key
+agreement schemes. The next release will disable by default
+finite field Diffie-Hellman in the client (diffie-hellman-* is
+already disabled by default in sshd) and disable by default
+elliptic curve Diffie-Hellman for prime fields <384 bits in the
+server.
+SSH clients and servers generally choose the best algorithms
+available at the time they were written, so the community is
+encouraged to update to newer software and encourage downstream
+vendors to also upgrade their offerings.
 * scp(1): begin deprecating the -R flag, which is used to perform a
 remote-to-remote copy by executing scp on a remote host. This
 option is a fragile optimisation that is difficult to use because
 it requires credentials on the remote host. It also creates
 security risks if the shell quoting rules on the remote system
 where the copy is performed differ from the client's expectations.
-From OpenSSH 10.6, this option will continue to work but will
-cause a deprecation warning to be emitted to standard error. In
-a future release, the option will be ignored and will leave in
-place the default remote-to-remote copy behaviour (copy via the
-host running scp).
+From OpenSSH 10.6, this option continues to work but emits a
+deprecation warning to standard error. In a future release, the
+option will be ignored and will leave in place the default
+remote-to-remote copy behaviour (copy via the host running scp).
 * sshd(8): support for platforms that do not allow file descriptor
 passing and that also require root privilege for PTY allocation
 will be removed in a future release. Affected platforms are known
@@ -135,66 +67,134 @@ similarly old operating systems. This deprecation can be avoided
 if the user community for these platforms is able to assist us in
 building alternatives, such as avoiding the need for root in PTY
 allocation.
+Changes since OpenSSH 10.6
+==========================
+This release contains an unprecedented number of bug fixes, including
+some with security impact. To put this in perspective, in the 2.5
+months between openssh-10.6 and 10.7, more changes were committed than
+in the entirety of 2025.
+This volume is due to reports from a large number of community members
+and to Anthropic's OSS scanner. Thanks to everyone and everything who
+contributed bug or vulnerability reports over the last few months.
+This release also constitutes the OpenSSH project's initial response
+to the growing uncertainty about classical cryptography, especially
+Finite Field cryptography and Elliptic Curve cryptography in 256-bit
+prime fields. Our focus is to facilitate the move to post-quantum
+cryptography as quickly as possible, to prefer interim classical
+algorithms with increased security margin for cases where this is not
+immediately practical and to accelerate deprecation of classical
+algorithms, starting with those with the least security margin. This
+release contains a number of new features and other changes towards
+this goal; there will be more to come.
+With the exception of the first three issues listed in the Security
+section below, the security bugs listed below have limited impact,
+are difficult to reach in practice and/or affect very rare and
+unlikely combinations of configuration and circumstance.
 Potentially-incompatible changes
 --------------------------------
-* ssh(1), sshd(8): compression will be less effective as a result
-of the change noted below in the "Security" section
-* ssh(1): destination usernames entered on the commandline are now
-more strictly checked and will refuse usernames that include
-backslash and dollar symbols. Usernames that are specified by
-the "User" directive in configuration files are not subject to
-these restrictions. The motivation for this change is mentioned
-below in the "Security" section.
-* sshd(8): on platforms that do not support file descriptor passing
-and that require root for PTY allocation, the GatewayPorts and
-StreamLocalForwarding options are forcibly disabled. The
-motivation for this change is discussed below in the "Security"
-section.
-Changes since OpenSSH 10.5
-==========================
-This release contains a number of security fixes, several new
-features and some small bugfixes.
+* ssh(1): (portable) OpenSSH's integration of the LDNS library for
+DNSSEC resolution has been downgraded to experimental; see the
+Security section below. The --with-ldns configure flag will no
+longer enable this support; a new --with-experimental-ldns flag
+may be used instead.
+* ssh(1): the calculation of %C and %j tokens has changed, so
+existing ControlPath multiplexing sockets created by older
+releases will not match; see the Security section below.
+* ssh(1): refactoring of host-key verification (see the Security
+section below) now invokes KnownHostsCommand additionally for
+default-port @revoked checks (twice more when CheckHostIP is
+enabled), and skips VerifyHostKeyDNS lookups when HostKeyAlias is
+enabled.
+* ssh(1): failure to parse or execute a configured KnownHostsCommand
+is now fatal (ANT-2026-WS3MWAAN).
+* ssh(1): hostnames and usernames specified on the command line may
+no longer contain glob metacharacters ('*', '?', '[', ']'), though
+they remain permitted in configuration files (ANT-2026-07T2DVMF).
+* ssh(1): multi-component ProxyJump specifications may no longer
+contain shell metacharacters (ANT-2026-Y4ITN2UK).
+* sftp-server(8): (portable) on Linux, sftp-server now refuses
+attempts to open files or directories on procfs by default. This
+may be re-enabled via a new "-O allow-procfs" option
+(ANT-2026-B9GPBWX3).
+* ssh-agent(1): disallow clients of forwarded agents from adding FIDO
+keys or removing PKCS#11 providers by default. These may be
+re-enabled via the new -O allow-remote-fido (ANT-2026-0LK6RYG0)
+and -O allow-remote-pkcs11 (ANT-2026-DYLIZ0VY) options.
+* ssh-agent(1): cap the maximum number of loaded identities at 2048
+(ANT-2026-I34Q5SJK).
+* ssh-agent(1): refuse FIDO keys with an empty provider string
+(ANT-2026-57ARHCL1).
+* ssh-agent(1), sshd(8): require user-specific agent socket
+directories located outside $HOME (and all parent components) to be
+owned by the user or root and not group- or world-writable
+(ANT-2026-NN11LN8C).
+* sshd(8): remove SSH_BUG_SIGTYPE bug-compatibility with OpenSSH
+<7.2 when used with ssh-agent(1); see the Security section below.
+* sshd(8): retire legacy compatibility workarounds
+SSH_OLD_SESSIONID for pre-2002 SecureCRT/SecureFX (bz4030),
+SSH_BUG_DYNAMIC_RPORT for OpenSSH 5.x (Inanna Malick) and
+SSH_OLD_FORWARD_ADDR for OpenSSH <4.0 (ANT-2026-RII9TC2W).
+* sshd(8): PermitListen now prevails over GatewayPorts=yes (reported
+by Noah Weinberger; ANT-2026-VFIYOXGQ), and address-wildcard
+PermitListen patterns no longer match DNS hostnames under
+GatewayPorts=clientspecified (ANT-2026-X8BIE18R).
+* sshd(8): Match Address with UseDNS=yes no longer matches
+IP-wildcard patterns against PTR hostnames (ANT-2026-7U4E0GNN).
+* sshd(8): enforce StrictModes ownership and permission checks on
+~/.k5login and the user's home directory during Kerberos
+GSSAPIAuthentication (ANT-2026-W7F2ULDN).
+* sshd(8): MIT Kerberos KerberosAuthentication now requires KDC
+verification against the host keytab; see the Security section
+below.
+* sshd(8): sessions forced to internal-sftp no longer execute
+~/.ssh/rc, /etc/ssh/sshrc, or xauth even when PermitUserRC is
+enabled (ANT-2026-IG416NNU).
+* sshd(8): (portable) enforce Linux shadow(5) sp_inact
+password-inactivity account expiry (ANT-2026-4DLE7YPO), and fix an
+off-by-one in sp_expire so accounts expire on the exact expiry
+date rather than the day after (ANT-2026-V1VNLWUV).
+* sshd(8): authorized_keys and authorized_principals lines are
+capped at 256 KiB (ANT-2026-093TP4NE).
+* sshd(8): usernames and certificate principals are capped at 64 KiB
+(reported by Yazan Balawneh).
+* sshd(8): AcceptEnv names and values are capped at 2 KiB and
+16 KiB respectively (ANT-2026-2XP5ZUQG).
+* sshd(8): AuthorizedPrincipalsCommand with no arguments now passes
+the target username as documented (ANT-2026-YX19N77E).
+* sshd(8): AuthorizedPrincipalsFile and AuthorizedPrincipalsCommand
+lines with unquoted whitespace or trailing commas in key options
+are now refused rather than silently dropping later options
+(Inanna Malick; ANT-2026-W31HHEHW).
+* ssh(1), sshd(8): enforce RequiredRSASize on certificate CA keys as
+well as leaf keys (ANT-2026-8H51SIF3).
+* ssh(1), sshd(8): return an error when an algorithm allowlist
+excludes all default algorithms (e.g. '-*') rather than silently
+falling back to defaults (ANT-2026-O2RQ9GNA).
+* ssh(1), sshd(8): reject RevokedKeys and RevokedHostKeys files
+containing embedded NUL bytes (ANT-2026-VJWTF5X8).
+* sshd(8): replace sscanf() with strict parsers for MaxStartups and
+PerSourceNetBlockSize, rejecting malformed values (Mohammed
+Mustafa).
+* ssh(1), sshd(8): strictly parse X11 DISPLAY, rejecting malformed
+values (Mohammed Mustafa).
+* sftp(1): use strtonum() to parse -B and -R, rejecting out-of-range
+values (GHPR731, GHPR733, immortal-jelly; bz3834).
+* scp(1): legacy -O mode no longer downloads dotfiles (.*) when '*'
+is requested (reported by 露久保誠秀; ANT-2026-A107V74I).
+* scp(1): enforce a maximum directory recursion depth of 64,
+matching sftp(1) (ANT-2026-4M7DZ6TW).
+* sftp(1): execute local lls directly via glob(3) and execvp(3)
+rather than a shell, so shell metacharacters, pipes, and
+redirections are no longer interpreted (ANT-2026-QFGM82BB).
+* ssh-keygen(1): sshsig verification (-Y verify) refuses RSA/SHA-1
+CA signatures (ANT-2026-IQ6B344U).
+* ssh-keygen(1): sshsig verification (-Y verify) rejects certificate
+critical options other than verify-required (ANT-2026-J7HFTTZ6).
+* ssh-keygen(1): reject negative KRL serial numbers
+(ANT-2026-DE8AEN7H) and empty 'id:' key IDs in KRL specifications
+(ANT-2026-B2FGZR32).
 Security
 ========
-* sftp(1): more strictly validate paths returned from the server to
-avoid some cases where a server could return paths that could
-manipulate a recursive copy operation into writing outside its
-target directory. Report and patch from Junghoon Cho.
-* sshd(8): when GSSAPIAuthentication is in use, only store GSSAPI
-credentials when authentication has succeeded. Avoids a situation
-where credentials from a failed GSSAPIAuthentication attempt may
-persist and be made inappropriately available if another
-authentication subsequently succeeds. Issue report and patch from
-Moritz Theile.
-* sshd(8): reset GSSAPIAuthentication before authentication, avoiding
-state from one authentication attempt being confused with that of
-a later attempt. Report and feedback from Moritz Theile.
-* sshd(8), ssh(1): disable LZ77 dictionary coder to mitigate the
-side-channel leaks described in "Crossing the Streams: SSH
-Plaintext Recovery via a Common Compression Context in
-Multiplexed Channels" by Fabian Bäumer and Marcus Brinkmann,
-preprint https://arxiv.org/abs/2609.07709 (2026)
-A chosen-plaintext attack method exists which makes use of
-dictionary-based compression to recover secrets from one channel
-by interacting with the SSH session's shared compression
-dictionary through another channel.
-Attacker-controlled input can recognizably reflect into the
-total length of transmitted ciphertexts by virtue of LZ77
-replacing repeated strings with back-references into the SSH
-session's encoder search buffer, which is shared across all
-channels. For this reason, the documentation already recommended
-against enabling compression for connections that share trusted
-and untrusted traffic.
-This change will reduce the effectiveness of the Compression
-option. Users are encouraged to use application-level compression
-over the SSH protocol where possible, as this will typically be
-more effective and will be completely immune to this type of
-attack.
-* ssh(1): disallow '$' and '\' characters in usernames entered on
-the command-line to avoid usernames from untrusted sources
-yielding injection in shell context via ProxyCommand, Match exec,
-etc. Usernames specified via the configuration files are not
-subject this this control. Reported by SecBuddyF KeenLab Tencent
-(CodeBuddy Security)
-We continue to recommend against directly exposing ssh(1) and
-other tools' command-lines to untrusted input. Mitigations such
+* ssh(1): fix a remotely-exploitable client side use-after-free when
+session multiplexing is enabled in the non-default "-O proxy" mode
+and a connection is made to a trusted but hostile server. Reported
