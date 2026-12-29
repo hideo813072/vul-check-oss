@@ -4,6 +4,11 @@ Release Notes
 OpenSSH 10.7/10.7p1 (2026-12-28)
 OpenSSH 10.7 was released on 2026-12-28. It is available from the
 mirrors listed at https://www.openssh.com/.
+Because of an oversight, the corresponding portable OpenSSH 10.7
+release identifies itself as "10.7p2" instead of the usual "10.7p1".
+We have released identical tarballs under both names, and the git
+V_10_7_P1 and V_10_7_P2 tags point to the same commit. Apologies
+for the confusion.
 OpenSSH is a 100% complete SSH protocol 2.0 implementation and
 includes sftp client and server support.
 Recently the OpenSSH team have received a large number of security
@@ -193,8 +198,3 @@ critical options other than verify-required (ANT-2026-J7HFTTZ6).
 * ssh-keygen(1): reject negative KRL serial numbers
 (ANT-2026-DE8AEN7H) and empty 'id:' key IDs in KRL specifications
 (ANT-2026-B2FGZR32).
-Security
-========
-* ssh(1): fix a remotely-exploitable client side use-after-free when
-session multiplexing is enabled in the non-default "-O proxy" mode
-and a connection is made to a trusted but hostile server. Reported
